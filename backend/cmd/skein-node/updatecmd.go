@@ -65,6 +65,8 @@ func runUpdate(args []string) int {
 		return 2
 	}
 	switch args[0] {
+	case "verify":
+		return runUpdateVerify(args[1:])
 	case "stage":
 		return runUpdateStage(args[1:])
 	case "install":
@@ -81,7 +83,7 @@ func runUpdate(args []string) int {
 	}
 }
 
-const updateUsage = "usage: skein-node update <stage|install|probe|rollback|status> [flags]"
+const updateUsage = "usage: skein-node update <verify|stage|install|probe|rollback|status> [flags]"
 
 func runUpdateStage(args []string) int {
 	fl := flag.NewFlagSet("update stage", flag.ContinueOnError)

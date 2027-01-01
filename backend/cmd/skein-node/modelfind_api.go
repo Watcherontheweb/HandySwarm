@@ -223,6 +223,7 @@ func (m *modelFinder) minSizeLocked() float64 {
 }
 
 type ownedModel struct {
+	imageModelClass
 	ID       string `json:"id"`
 	Name     string `json:"name"`
 	Path     string `json:"path"`
@@ -258,7 +259,8 @@ func (m *modelFinder) owned() []ownedModel {
 		} else {
 			status = "missing"
 		}
-		out = append(out, ownedModel{ID: j.ID, Name: j.Name, Path: p, Size: j.Size, Type: kind, Status: status, Source: j.Source, ModelID: j.ModelID, Modified: mod})
+		image := ownedImageClass(j, p)
+		out = append(out, ownedModel{imageModelClass: image, ID: j.ID, Name: j.Name, Path: p, Size: j.Size, Type: kind, Status: status, Source: j.Source, ModelID: j.ModelID, Modified: mod})
 	}
 	sort.Slice(out, func(i, j int) bool { return strings.ToLower(out[i].Name) < strings.ToLower(out[j].Name) })
 	return out
@@ -368,6 +370,7 @@ func (m *modelFinder) registerLocal(ctx context.Context, x findResult, principal
 	if err != nil || after.Size() != st.Size() || !after.ModTime().Equal(st.ModTime()) {
 		return false, fmt.Errorf("The file changed while it was being read. Scan again.")
 	}
+	image := classifyImageModel(x.Path)
 	format := x.Type
 	switch res.Format {
 	case modelverify.FormatGGUF:
@@ -380,6 +383,10 @@ func (m *modelFinder) registerLocal(ctx context.Context, x findResult, principal
 	if res.Format != modelverify.FormatGGUF {
 		status = "local_registered"
 		notice += " The built-in llama.cpp server runs GGUF files only."
+	}
+	if image.Image {
+		status = "local_registered"
+		notice = localImportNotice + " This is an image-generation file. Use an image engine such as ComfyUI."
 	}
 	f := m.f
 	f.mu.Lock()
@@ -400,7 +407,7 @@ func (m *modelFinder) registerLocal(ctx context.Context, x findResult, principal
 		Source: "local", SourceModel: x.Name, File: filepath.Base(x.Path),
 		Size: st.Size(), Received: st.Size(), SHA256: sum, License: "unknown",
 		Status: status, Notice: notice, Route: "local", ApprovedBy: principal,
-		Updated: time.Now().UnixMilli(), LocalPath: p, Format: format,
+		Updated: time.Now().UnixMilli(), LocalPath: p, LocalOriginalPath: x.Path, Format: format,
 	}
 	f.jobs[j.ID] = j
 	if err := f.saveLocked(); err != nil {

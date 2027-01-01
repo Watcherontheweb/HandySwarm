@@ -37,6 +37,7 @@ type findSettings struct {
 }
 
 type findResult struct {
+	imageModelClass
 	ID          string `json:"id"`
 	Name        string `json:"name"`
 	Path        string `json:"path"`
@@ -133,6 +134,9 @@ func defaultFindFolders() []findFolder {
 			}
 		}
 		out = append(out, findFolder{Path: p, Label: label, Default: true, Enabled: true})
+	}
+	for _, root := range imageModelRoots() {
+		add(root.Label, root.Path)
 	}
 	home, _ := os.UserHomeDir()
 	if home != "" {
@@ -245,10 +249,20 @@ func (w *findWalker) add(name, path, kind string) {
 	if err != nil || !st.Mode().IsRegular() || st.Size() == 0 {
 		return
 	}
+	if kind == "" {
+		return
+	}
 	w.m.mu.Lock()
 	minSize := w.m.minSizeLocked()
+	customMin := w.m.settings.MinSizeMB != nil
 	w.m.mu.Unlock()
-	if float64(st.Size()) < minSize*1024*1024 {
+	var image imageModelClass
+	if kind != "Ollama" {
+		image = classifyImageModel(path)
+	}
+	// Image components such as LoRAs and preview VAEs are often small.
+	// Keep the user's explicitly chosen minimum when one is saved.
+	if float64(st.Size()) < minSize*1024*1024 && !(image.Image && !customMin) {
 		return
 	}
 	// A second name for the same file (Hugging Face snapshot links) is one file.
@@ -261,16 +275,13 @@ func (w *findWalker) add(name, path, kind string) {
 	if len(w.m.found) >= modelFindLimit {
 		return
 	}
-	if kind == "" {
-		return
-	}
 	base := name
 	if kind != "Ollama" {
 		base = strings.TrimSuffix(name, filepath.Ext(name))
 	}
 	w.m.found = append(w.m.found, findResult{
 		ID: findID(resolved), Name: base, Path: path, Resolved: resolved,
-		Size: st.Size(), Type: kind, Modified: st.ModTime().UnixNano(),
+		Size: st.Size(), Type: kind, Modified: st.ModTime().UnixNano(), imageModelClass: image,
 	})
 }
 
@@ -374,6 +385,7 @@ func (w *findWalker) walk(root string) {
 			return
 		}
 
+		recordImageEngineFromScan(dir)
 		isOllama := isFindDir(filepath.Join(dir, "manifests")) && isFindDir(filepath.Join(dir, "blobs"))
 		if isOllama {
 			w.ollama(dir)
@@ -410,6 +422,22 @@ func (w *findWalker) walk(root string) {
 				continue
 			}
 			kind := findModelType(name)
+			if kind == "" {
+				ext := strings.ToLower(filepath.Ext(name))
+				if ext == ".ckpt" || ext == ".pth" || ext == ".bin" {
+					filePath := p
+					switch ext {
+					case ".ckpt", ".pth":
+						if classifyImageModel(filePath).Image {
+							kind = imageModelFormat(filePath)
+						}
+					case ".bin":
+						if imageExplicitFolder(filePath) && classifyImageModel(filePath).Image {
+							kind = "BIN"
+						}
+					}
+				}
+			}
 			if kind == "" {
 				// Downloaded library files are stored under an ID folder.
 				if strings.EqualFold(name, "model.gguf") {
@@ -554,6 +582,30 @@ func (m *modelFinder) startScan() error {
 	defer m.mu.Unlock()
 	if m.busyLocked() {
 		return errors.New("Wait for the current scan or import to finish.")
+	}
+	enabledAny := false
+	for _, f := range m.settings.Folders {
+		if f.Enabled {
+			enabledAny = true
+		}
+	}
+	for _, root := range imageModelRoots() {
+		if !enabledAny {
+			break
+		}
+		if !filepath.IsAbs(root.Path) {
+			continue
+		}
+		exists := false
+		for _, f := range m.settings.Folders {
+			if sameFindPath(f.Path, root.Path) {
+				exists = true
+				break
+			}
+		}
+		if !exists {
+			m.settings.Folders = append(m.settings.Folders, findFolder{Path: filepath.Clean(root.Path), Label: root.Label, Default: true, Enabled: true})
+		}
 	}
 	roots := []string{}
 	excluded := []string{}

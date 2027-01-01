@@ -10,6 +10,10 @@ export interface LocalModel {
   resolved_path?: string
   size_bytes: number
   type: string
+  image?: boolean
+  kind?: string
+  image_family?: string
+  classification_source?: string
   in_library?: boolean
   duplicate_of?: string
   modified_ns?: number
@@ -116,7 +120,7 @@ function under(path: string, folder: string) {
   const p = norm(path), f = norm(folder)
   return p === f || p.startsWith(f.endsWith('/') || f.endsWith('\\') ? f : f + (win ? '\\' : '/'))
 }
-const initialFilters = { name: '', format: '', min: '', max: '', quant: '', folder: '', sort: 'name' }
+const initialFilters = { name: '', format: '', min: '', max: '', quant: '', folder: '', sort: 'name', image: false }
 const modified = (m: LocalModel) => m.modified_ns ? m.modified_ns / 1e6 : (m.modified_ms || 0)
 
 export function onlineModelOwned(item: { name: string; id: string; hub: string }, library: LocalModel[]) {
@@ -194,7 +198,7 @@ export default function MyModels({ finder, t, active }: { finder: Finder; t: (s:
   const [limit, setLimit] = useState(200)
   const previousScan = useRef('')
   const previousStatus = useRef('')
-  const set = (key: keyof typeof initialFilters, value: string) => setFilters((f) => ({ ...f, [key]: value }))
+  const set = (key: keyof typeof initialFilters, value: string | boolean) => setFilters((f) => ({ ...f, [key]: value }))
 
   useEffect(() => {
     if (state) setMinimum(String(state.min_size_mb ?? 100))
@@ -232,7 +236,8 @@ export default function MyModels({ finder, t, active }: { finder: Finder; t: (s:
       (!filters.format || formatGroup(m.type) === filters.format) &&
       inRange(m.size_bytes / 1024 ** 2, filters.min, filters.max) &&
       (!filters.quant || (filters.quant === '__unknown' ? !modelQuant(m.name) : modelQuant(m.name) === filters.quant)) &&
-      under(m.path, filters.folder)
+      under(m.path, filters.folder) &&
+      (!filters.image || m.image)
     ).sort((a, b) => {
       const name = a.name.localeCompare(b.name)
       switch (filters.sort) {
@@ -283,7 +288,9 @@ export default function MyModels({ finder, t, active }: { finder: Finder; t: (s:
   }
 
   const details = (m: LocalModel) => <>
-    <td>{m.type || t('Other')}</td>
+    <td>{m.type || t('Other')}
+      {m.image && m.kind && <div className="ml-muted" data-local-model-kind={m.kind}>{t(m.kind)}{m.image_family ? ' · ' + m.image_family : ''}</div>}
+    </td>
     <td>{m.size_bytes >= 0 ? modelSize(m.size_bytes) : '—'}</td>
     <td>{modelQuant(m.name) || '—'}</td>
     <td>{modified(m) ? new Date(modified(m)).toLocaleDateString() : '—'}</td>
@@ -355,6 +362,8 @@ export default function MyModels({ finder, t, active }: { finder: Finder; t: (s:
 
       <section className="ml-card" data-local-model-filters>
         <div className="ml-between"><h2>{t('Filter and sort my models')}</h2>
+          {!filters.image && <button type="button" className="ml-button" onClick={() => set('image', true)} data-local-filter="image" aria-pressed="false">{t('Image')}</button>}
+          {filters.image && <button type="button" className="ml-button" onClick={() => set('image', false)} data-local-filter="image" aria-pressed="true">✓ {t('Image')}</button>}
           <button type="button" className="ml-button" onClick={() => setFilters(initialFilters)}>{t('Reset filters')}</button>
         </div>
         <div className="ml-filters">

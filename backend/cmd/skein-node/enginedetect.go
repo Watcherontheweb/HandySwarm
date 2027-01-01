@@ -204,6 +204,9 @@ func detectEngines(ctx context.Context, m *modelWiring) ([]detectedEngine, []eng
 	vllm := findEngineBinary("vllm")
 	add("vllm", "vLLM", vllm, "installed", engineVersion(vllm, "--version"))
 
+	for _, e := range imageEngineInstalls() {
+		add(e.Engine, e.Name, e.Path, e.Source, e.Version)
+	}
 	if m != nil {
 		for _, s := range m.scanLocalModels(ctx, nil) {
 			found = append(found, detectedEngine{
@@ -224,6 +227,17 @@ func detectEngines(ctx context.Context, m *modelWiring) ([]detectedEngine, []eng
 		{ID: "llama.cpp", Name: "llama.cpp (llama-server)", Installed: llama != "", Path: llama, CanInstall: llama == "", Recommended: true, Note: llamaNote, Runnable: true},
 		{ID: "ollama", Name: "Ollama", Installed: ollama != "", Path: ollama, CanInstall: ollama == "", Note: "Can be installed from the official Ollama release. HandySwarm starts library GGUF models with llama.cpp inside the sandbox.", Runnable: false},
 		{ID: "lmstudio", Name: "LM Studio", Installed: lms != "", Path: lms, CanInstall: false, Note: "Shown when LM Studio is already installed. HandySwarm does not download LM Studio.", Runnable: false},
+	}
+	for _, e := range imageEngineInstalls() {
+		exists := false
+		for _, c := range choices {
+			if c.ID == e.Engine {
+				exists = true
+			}
+		}
+		if !exists {
+			choices = append(choices, engineChoice{ID: e.Engine, Name: e.Name, Installed: true, Path: e.Path, CanInstall: false, Runnable: false, Note: "Image engine detected. Open this engine yourself to use image models."})
+		}
 	}
 	if runtime.GOOS == "linux" {
 		note := "Available on Linux with a supported GPU. HandySwarm does not install vLLM automatically."

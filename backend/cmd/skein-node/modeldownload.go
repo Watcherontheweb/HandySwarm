@@ -23,6 +23,7 @@ import (
 )
 
 type modelDownload struct {
+	LocalOriginalPath string `json:"local_original_path,omitempty"`
 	LocalPath   string `json:"local_path,omitempty"`
 	Format      string `json:"format,omitempty"`
 	ID          string `json:"id"`

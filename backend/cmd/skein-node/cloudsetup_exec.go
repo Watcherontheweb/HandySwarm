@@ -86,7 +86,7 @@ func (m *modelWiring) cloudReadTool(r *http.Request, name string) (any, error) {
 				if i >= 80 {
 					break
 				}
-				p := cloudPick(x, "id", "size_bytes", "type", "in_library")
+				p := cloudPick(x, "id", "size_bytes", "type", "in_library", "image", "kind", "image_family")
 				p["file"] = cloudBase(cs(co(x)["path"]))
 				found = append(found, p)
 			}
