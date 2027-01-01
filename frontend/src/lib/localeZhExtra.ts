@@ -9,6 +9,8 @@ export const ZH_EXTRA: Record<string, string> = {
   "Temperature": "温度",
   "Apply fills the settings below. You can change them before running.": "“应用”会填入下方设置。运行前仍可修改。",
   "Engines on this computer": "此电脑上的引擎",
+  "Image engines": "图像引擎",
+  "Convert to safetensors": "转换为 safetensors",
   "Detecting…": "正在检测…",
   "Detect engines": "检测引擎",
   "Add engine from a file or folder": "从文件或文件夹添加引擎",

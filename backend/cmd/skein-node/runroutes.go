@@ -7,6 +7,9 @@ import (
 )
 
 func (s *localModelServers) serveRunRoutes(w http.ResponseWriter, r *http.Request, route string, raw []byte) bool {
+	if s.serveImageEngineRoutes(w, r, route, raw) {
+		return true
+	}
 	switch {
 	case route == "/recommend" && r.Method == http.MethodGet:
 		out, err := s.recommend(r.Context(), strings.TrimSpace(r.URL.Query().Get("download_id")))

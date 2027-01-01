@@ -37,6 +37,12 @@ interface Detected {
   endpoint?: string
 }
 
+interface ImageEngineStatus {
+  path: string
+  running: boolean
+  endpoint?: string
+}
+
 interface RunFile {
   path: string
   kind: string
@@ -112,6 +118,14 @@ export function EngineDetectPanel({ onChanged, onUseRun }: { onChanged?: () => v
   const [browse, setBrowse] = useState<{ path: string; parent: string; items: { name: string; path: string; dir: boolean }[] } | null>(null)
   const [install, setInstall] = useState<InstallState | null>(null)
   const [runs, setRuns] = useState<SavedRun[]>([])
+  const [imageStatuses, setImageStatuses] = useState<ImageEngineStatus[]>([])
+
+  const refreshImageStatus = async () => {
+    try {
+      const r = await api.get<{ engines: ImageEngineStatus[] }>(base + '/engines/image/status')
+      setImageStatuses(r.engines ?? [])
+    } catch (e) { setError(msg(e)) }
+  }
 
   const detect = async () => {
     setBusy(true); setError('')
@@ -122,8 +136,25 @@ export function EngineDetectPanel({ onChanged, onUseRun }: { onChanged?: () => v
       setNote(r.default_note ?? '')
       setFiles(r.run_files ?? [])
       setRuns(r.saved_runs ?? [])
+      await refreshImageStatus()
     } catch (e) { setError(msg(e)) }
     finally { setBusy(false) }
+  }
+
+  const startImageEngine = async (path: string) => {
+    setError('')
+    try {
+      await api.post(base + '/engines/image/start', { path })
+      await refreshImageStatus()
+    } catch (e) { setError(msg(e)) }
+  }
+
+  const stopImageEngine = async (path: string) => {
+    setError('')
+    try {
+      await api.post(base + '/engines/image/stop', { path })
+      await refreshImageStatus()
+    } catch (e) { setError(msg(e)) }
   }
 
   useEffect(() => { void detect() }, [])
@@ -199,6 +230,8 @@ export function EngineDetectPanel({ onChanged, onUseRun }: { onChanged?: () => v
     setRuns(r.runs ?? [])
   }
 
+  const imageEngines = engines.filter((e) => e.source === 'image-engine')
+
   return (
     <section className="space-y-3 rounded-xl border border-line bg-bg-1 p-4" data-engine-detect>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -237,6 +270,29 @@ export function EngineDetectPanel({ onChanged, onUseRun }: { onChanged?: () => v
           </li>
         ))}
       </ul>
+      {imageEngines.length > 0 && (
+        <div className="space-y-2" data-image-engines>
+          <h3 className="text-sm font-semibold text-text-0">{t('Image engines')}</h3>
+          <ul className="space-y-2">
+            {imageEngines.map((e) => {
+              const status = imageStatuses.find((s) => s.path === e.path)
+              const running = status ? status.running : e.running ?? false
+              const endpoint = status?.endpoint || e.endpoint || ''
+              return (
+                <li key={e.path} className="rounded-lg border border-line bg-bg-2 p-2 text-sm" data-image-engine={e.path} data-image-engine-running={running}>
+                  <div className="font-medium text-text-0">{e.name}</div>
+                  <div className="break-all text-xs text-text-2">{e.path}{e.version ? ' · ' + e.version : ''}</div>
+                  <div className="text-xs text-text-1">{running ? t('Running') : t('Stopped')}{endpoint ? ' · ' + endpoint : ''}</div>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <button type="button" className={modelPrimaryButton} disabled={running} onClick={() => void startImageEngine(e.path)} data-start-image-engine={e.path}>{t('Start')}</button>
+                    <button type="button" className={modelButton} disabled={!running} onClick={() => void stopImageEngine(e.path)} data-stop-image-engine={e.path}>{t('Stop')}</button>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      )}
       {engines.filter((e) => e.source === 'running-server' || e.source === 'lmstudio-backend').length > 0 && (
         <div>
           <h3 className="text-sm font-semibold text-text-0">{t('Also found')}</h3>

@@ -1,5 +1,7 @@
 # HandySwarm
 
+This is the first thing I have ever built. I'm sure it's broken and full of bugs. I invite all criticism and bug fixes, and I will humbly seek to improve this product every day until it is perfected. If you'd like to help build it, contributions are welcome. Open an issue or a pull request on GitHub, or send a bug report from inside the app.
+
 HandySwarm is a desktop app for running AI models on your own computers and letting them work together as a swarm. Your chats, models and files stay on your machines.
 
 Version: **0.1.0-alpha**
