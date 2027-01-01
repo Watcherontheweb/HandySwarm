@@ -4,7 +4,20 @@ This is the first thing I have ever built. I'm sure it's broken and full of bugs
 
 This is the first alpha release of HandySwarm.
 
-## What's included
+## Key features
+
+- **Manages your own equipment.** HandySwarm runs the computers you give it, from one PC to a whole house of them, as a single swarm.
+- **Knows what runs best on your hardware.** It knows which models can run on each of your machines for any given task, and the best settings to run them with.
+- **Calls up the right model automatically.** For each task it brings in the best available model from your swarm.
+- **Always looking to improve.** It keeps looking for better models, and better ways to run the ones you already have.
+- **Trains your models on your work.** Optional training makes your models better at the tasks you actually give them.
+- **Cloud AI and web bots, at your discretion.** You can bring in API models and outside bots when you want them, and they act only within the permissions you set.
+- **Safer by design.** Permissions sit outside the agents and the harness that runs them, so a model can't grant itself more access than you've approved.
+- **The best AI tools under one roof,** in one convenient, easy-to-use package.
+
+This is an early alpha: several of these are in their first version and will keep growing.
+
+## Everything in this release
 
 - **Desktop app for Windows and Linux**, with the HandySwarm logo as the app and installer icon.
 - **Easy installers**: a Windows setup program that installs for your user account only, and a Linux installer script. Both close a running HandySwarm before upgrading, and keep your settings and data.

@@ -6,14 +6,18 @@ HandySwarm is a desktop app for running AI models on your own computers and lett
 
 Version: **0.1.0-alpha**
 
-## Features
+## Key features
 
-HandySwarm chats with local AI models and splits larger jobs across your paired computers.
+- **Manages your own equipment.** HandySwarm runs the computers you give it, from one PC to a whole house of them, as a single swarm.
+- **Knows what runs best on your hardware.** It knows which models can run on each of your machines for any given task, and the best settings to run them with.
+- **Calls up the right model automatically.** For each task it brings in the best available model from your swarm.
+- **Always looking to improve.** It keeps looking for better models, and better ways to run the ones you already have.
+- **Trains your models on your work.** Optional training makes your models better at the tasks you actually give them.
+- **Cloud AI and web bots, at your discretion.** You can bring in API models and outside bots when you want them, and they act only within the permissions you set.
+- **Safer by design.** Permissions sit outside the agents and the harness that runs them, so a model can't grant itself more access than you've approved.
+- **The best AI tools under one roof,** in one convenient, easy-to-use package.
 
-- **Image generation**: ask a chat bot to make a picture, using an image server downloaded on request or an image server you connect. Choose fast or best quality.
-- **Direct Messages**: one-on-one chats with people and bots, from the left-hand navigation bar.
-- **Web Bots**: connect Grok Bot or other outside bots and send them messages through secure web addresses.
-- **Prompt intake**: before a bigger request starts, a small local model can ask up to three quick questions and rewrite the request as a clear brief, which you can edit.
+This is an early alpha: several of these are in their first version and will keep growing.
 
 ## Getting started
 
