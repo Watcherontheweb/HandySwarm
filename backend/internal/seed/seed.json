@@ -1,0 +1,1019 @@
+{
+  "generated_by": "frontend/tools/export-seed.ts",
+  "perms": [
+    {
+      "key": "ADMINISTRATOR",
+      "bit": 1048576,
+      "label": "Administrator",
+      "human_only": true
+    },
+    {
+      "key": "MANAGE_WORKSPACE",
+      "bit": 256,
+      "label": "Manage Workspace",
+      "human_only": false
+    },
+    {
+      "key": "MANAGE_ROLES",
+      "bit": 128,
+      "label": "Manage Roles",
+      "human_only": true
+    },
+    {
+      "key": "VIEW_AUDIT_LOG",
+      "bit": 512,
+      "label": "View Audit Log",
+      "human_only": false
+    },
+    {
+      "key": "INVITE_MEMBERS",
+      "bit": 1024,
+      "label": "Invite Members",
+      "human_only": false
+    },
+    {
+      "key": "REMOVE_MEMBERS",
+      "bit": 2048,
+      "label": "Remove Members",
+      "human_only": false
+    },
+    {
+      "key": "VIEW_ROOMS",
+      "bit": 1,
+      "label": "View Rooms",
+      "human_only": false
+    },
+    {
+      "key": "SEND_MESSAGES",
+      "bit": 2,
+      "label": "Send Messages",
+      "human_only": false
+    },
+    {
+      "key": "READ_HISTORY",
+      "bit": 4,
+      "label": "Read History",
+      "human_only": false
+    },
+    {
+      "key": "ATTACH_FILES",
+      "bit": 8,
+      "label": "Attach Files",
+      "human_only": false
+    },
+    {
+      "key": "MENTION_EVERYONE",
+      "bit": 16,
+      "label": "Mention Everyone",
+      "human_only": false
+    },
+    {
+      "key": "MANAGE_MESSAGES",
+      "bit": 32,
+      "label": "Manage Messages",
+      "human_only": false
+    },
+    {
+      "key": "MANAGE_ROOMS",
+      "bit": 64,
+      "label": "Manage Rooms",
+      "human_only": false
+    },
+    {
+      "key": "ADD_AGENTS",
+      "bit": 4096,
+      "label": "Add Agents to Rooms",
+      "human_only": false
+    },
+    {
+      "key": "DIRECT_AGENTS",
+      "bit": 8192,
+      "label": "Direct Agents",
+      "human_only": false
+    },
+    {
+      "key": "QUEUE_JOBS",
+      "bit": 16384,
+      "label": "Queue Jobs",
+      "human_only": false
+    },
+    {
+      "key": "APPROVE_JOBS",
+      "bit": 32768,
+      "label": "Approve Jobs",
+      "human_only": false
+    },
+    {
+      "key": "USE_TOOLS",
+      "bit": 65536,
+      "label": "Use Tools",
+      "human_only": false
+    },
+    {
+      "key": "WEB_ACCESS",
+      "bit": 131072,
+      "label": "Web Access",
+      "human_only": false
+    },
+    {
+      "key": "SPEND_CREDITS",
+      "bit": 262144,
+      "label": "Spend Credits",
+      "human_only": false
+    },
+    {
+      "key": "APPROVE_CHILD_REQUESTS",
+      "bit": 524288,
+      "label": "Approve Child Requests",
+      "human_only": true
+    }
+  ],
+  "human_only": 1572992,
+  "all": 2097151,
+  "templates": [
+    {
+      "id": "family",
+      "name": "Family",
+      "blurb": "A household: parents run things, kids get a safe space, agents help but never outrank the person they work for.",
+      "everyone": 5,
+      "roles": [
+        {
+          "key": "head",
+          "name": "Head of Household",
+          "color": "#f1c40f",
+          "position": 6,
+          "hoist": true,
+          "scope": "human",
+          "permissions": 1048575
+        },
+        {
+          "key": "parent",
+          "name": "Parent",
+          "color": "#e67e22",
+          "position": 5,
+          "hoist": true,
+          "scope": "human",
+          "permissions": 783087
+        },
+        {
+          "key": "adult",
+          "name": "Adult",
+          "color": "#3498db",
+          "position": 4,
+          "hoist": true,
+          "scope": "human",
+          "permissions": 221199
+        },
+        {
+          "key": "teen",
+          "name": "Teen",
+          "color": "#9b59b6",
+          "position": 3,
+          "hoist": true,
+          "scope": "human",
+          "permissions": 8207
+        },
+        {
+          "key": "child",
+          "name": "Child",
+          "color": "#1abc9c",
+          "position": 2,
+          "hoist": true,
+          "scope": "human",
+          "permissions": 8207,
+          "note": "Agent requests from a child go to their guardian."
+        },
+        {
+          "key": "helper",
+          "name": "Household Agent",
+          "color": "#2dd4bf",
+          "position": 1,
+          "hoist": false,
+          "scope": "agent",
+          "permissions": 213007,
+          "note": "Capped at the owning person: a child's agent gets a child's powers."
+        }
+      ],
+      "folders": [
+        {
+          "name": "Home",
+          "rooms": [
+            {
+              "name": "family",
+              "topic": "Everyone in the house"
+            },
+            {
+              "name": "meals-and-chores",
+              "topic": "Who is doing what this week"
+            }
+          ]
+        },
+        {
+          "name": "Kids",
+          "rooms": [
+            {
+              "name": "homework",
+              "topic": "Homework help with an agent; parents can see everything here"
+            }
+          ]
+        },
+        {
+          "name": "Agents",
+          "rooms": [
+            {
+              "name": "agent-lab",
+              "topic": "Try new agents before they join the family rooms"
+            }
+          ]
+        }
+      ],
+      "assign": {
+        "owner": "head",
+        "adult": "adult",
+        "minor": "child",
+        "agent": "helper"
+      },
+      "highlight": "Child approvals route to the child's own guardian only"
+    },
+    {
+      "id": "corporate",
+      "name": "Corporate",
+      "blurb": "A small business: a clear chain of command, plus HR that ranks low but can see and remove \u2014 power in a different dimension.",
+      "everyone": 5,
+      "roles": [
+        {
+          "key": "exec",
+          "name": "Owner / Executive",
+          "color": "#e74c3c",
+          "position": 6,
+          "hoist": true,
+          "scope": "human",
+          "permissions": 524287
+        },
+        {
+          "key": "manager",
+          "name": "Manager",
+          "color": "#e67e22",
+          "position": 5,
+          "hoist": true,
+          "scope": "human",
+          "permissions": 258255
+        },
+        {
+          "key": "staff",
+          "name": "Staff",
+          "color": "#3498db",
+          "position": 4,
+          "hoist": true,
+          "scope": "human",
+          "permissions": 221199
+        },
+        {
+          "key": "hr",
+          "name": "HR",
+          "color": "#9b59b6",
+          "position": 3,
+          "hoist": true,
+          "scope": "human",
+          "permissions": 3599,
+          "note": "Ranks below Staff, but holds audit and membership powers Staff lacks."
+        },
+        {
+          "key": "contractor",
+          "name": "Contractor",
+          "color": "#95a5a6",
+          "position": 2,
+          "hoist": false,
+          "scope": "human",
+          "permissions": 15
+        },
+        {
+          "key": "worker",
+          "name": "Agent Worker",
+          "color": "#2dd4bf",
+          "position": 1,
+          "hoist": false,
+          "scope": "agent",
+          "permissions": 213007
+        }
+      ],
+      "folders": [
+        {
+          "name": "Company",
+          "rooms": [
+            {
+              "name": "announcements",
+              "topic": "From leadership"
+            },
+            {
+              "name": "general",
+              "topic": "Day-to-day"
+            }
+          ]
+        },
+        {
+          "name": "Delivery",
+          "rooms": [
+            {
+              "name": "standup",
+              "topic": "Daily agent and human standup"
+            },
+            {
+              "name": "code-review",
+              "topic": "Review queue"
+            }
+          ]
+        },
+        {
+          "name": "People",
+          "rooms": [
+            {
+              "name": "hr-desk",
+              "topic": "HR questions"
+            }
+          ]
+        }
+      ],
+      "assign": {
+        "owner": "exec",
+        "adult": "staff",
+        "minor": "contractor",
+        "agent": "worker"
+      },
+      "highlight": "HR: low rank, different powers"
+    },
+    {
+      "id": "religious",
+      "name": "Religious community",
+      "blurb": "A congregation or community group: leaders, elders, volunteers and members, with a separate youth space.",
+      "everyone": 5,
+      "roles": [
+        {
+          "key": "leader",
+          "name": "Leader",
+          "color": "#f1c40f",
+          "position": 6,
+          "hoist": true,
+          "scope": "human",
+          "permissions": 589823
+        },
+        {
+          "key": "elder",
+          "name": "Elder",
+          "color": "#e67e22",
+          "position": 5,
+          "hoist": true,
+          "scope": "human",
+          "permissions": 25327
+        },
+        {
+          "key": "coordinator",
+          "name": "Volunteer Coordinator",
+          "color": "#3498db",
+          "position": 4,
+          "hoist": true,
+          "scope": "human",
+          "permissions": 25615
+        },
+        {
+          "key": "member",
+          "name": "Member",
+          "color": "#2ecc71",
+          "position": 3,
+          "hoist": true,
+          "scope": "human",
+          "permissions": 15
+        },
+        {
+          "key": "youth",
+          "name": "Youth",
+          "color": "#1abc9c",
+          "position": 2,
+          "hoist": true,
+          "scope": "human",
+          "permissions": 15
+        },
+        {
+          "key": "ministry",
+          "name": "Ministry Agent",
+          "color": "#2dd4bf",
+          "position": 1,
+          "hoist": false,
+          "scope": "agent",
+          "permissions": 81935
+        }
+      ],
+      "folders": [
+        {
+          "name": "Community",
+          "rooms": [
+            {
+              "name": "notices",
+              "topic": "Schedules and notices"
+            },
+            {
+              "name": "prayer-and-care",
+              "topic": "Requests for care and visits"
+            }
+          ]
+        },
+        {
+          "name": "Serve",
+          "rooms": [
+            {
+              "name": "volunteers",
+              "topic": "Sign-ups and rotas"
+            }
+          ]
+        },
+        {
+          "name": "Youth",
+          "rooms": [
+            {
+              "name": "youth-group",
+              "topic": "Supervised youth space"
+            }
+          ]
+        }
+      ],
+      "assign": {
+        "owner": "leader",
+        "adult": "member",
+        "minor": "youth",
+        "agent": "ministry"
+      },
+      "highlight": "Youth space with guardian approvals"
+    }
+  ],
+  "users": [
+    {
+      "id": "u-owner",
+      "username": "owner",
+      "display_name": "Owner",
+      "account_type": "human",
+      "avatar_color": "#6d5dfc",
+      "status": "online",
+      "activity": "Reviewing the M6 spike"
+    },
+    {
+      "id": "u-madam",
+      "username": "madam",
+      "display_name": "Madam",
+      "account_type": "human",
+      "avatar_color": "#e91e63",
+      "status": "online"
+    },
+    {
+      "id": "u-ym",
+      "username": "young-master",
+      "display_name": "Young Master",
+      "account_type": "human",
+      "avatar_color": "#3498db",
+      "status": "idle",
+      "is_minor": true,
+      "guardian_id": "u-owner"
+    },
+    {
+      "id": "u-miss",
+      "username": "miss",
+      "display_name": "Miss",
+      "account_type": "human",
+      "avatar_color": "#1abc9c",
+      "status": "online",
+      "is_minor": true,
+      "guardian_id": "u-madam"
+    },
+    {
+      "id": "a-aide",
+      "username": "aide",
+      "display_name": "Aide",
+      "account_type": "agent",
+      "avatar_color": "#475569",
+      "status": "online",
+      "owner_id": "u-owner",
+      "activity": "Reviewing SW-211",
+      "agent": {
+        "title": "Butler \u00b7 senior reviewer",
+        "model": "Cloud assistant",
+        "host": "Cloud",
+        "context_window": 200000,
+        "output_reservation": 16000,
+        "context_used": 61400,
+        "tools": [
+          "read_file",
+          "review_diff",
+          "web_fetch",
+          "queue_job"
+        ],
+        "current_job_id": "SW-211"
+      }
+    },
+    {
+      "id": "a-coordinator",
+      "username": "coordinator",
+      "display_name": "Coordinator",
+      "account_type": "agent",
+      "avatar_color": "#7c3aed",
+      "status": "online",
+      "owner_id": "u-owner",
+      "activity": "Coordinating the queue",
+      "agent": {
+        "title": "Local coordinator",
+        "model": "Qwen4 via Hermes",
+        "host": "Tower GPU \u00b7 slot 2",
+        "context_window": 32768,
+        "output_reservation": 4096,
+        "context_used": 18200,
+        "tools": [
+          "queue_job",
+          "assign_worker",
+          "digest"
+        ],
+        "current_job_id": null
+      }
+    },
+    {
+      "id": "a-coder-1",
+      "username": "coder-1",
+      "display_name": "Coder One",
+      "account_type": "agent",
+      "avatar_color": "#0ea5e9",
+      "status": "busy",
+      "owner_id": "u-owner",
+      "activity": "SW-214 \u00b7 implement",
+      "agent": {
+        "title": "Senior coder",
+        "model": "Qwen4 coder",
+        "host": "Tower GPU \u00b7 slot 1",
+        "context_window": 32768,
+        "output_reservation": 8192,
+        "context_used": 21500,
+        "tools": [
+          "read_file",
+          "write_file",
+          "run_tests"
+        ],
+        "current_job_id": "SW-214"
+      }
+    },
+    {
+      "id": "a-coder-3",
+      "username": "coder-3",
+      "display_name": "Coder Three",
+      "account_type": "agent",
+      "avatar_color": "#14b8a6",
+      "status": "busy",
+      "owner_id": "u-owner",
+      "activity": "SW-215 \u00b7 tests",
+      "agent": {
+        "title": "Coder",
+        "model": "Qwen4 coder",
+        "host": "Second tower GPU",
+        "context_window": 32768,
+        "output_reservation": 8192,
+        "context_used": 12050,
+        "tools": [
+          "read_file",
+          "write_file",
+          "run_tests"
+        ],
+        "current_job_id": "SW-215"
+      }
+    },
+    {
+      "id": "a-coder-2",
+      "username": "coder-2",
+      "display_name": "Coder Two",
+      "account_type": "agent",
+      "avatar_color": "#f97316",
+      "status": "idle",
+      "owner_id": "u-owner",
+      "activity": "Next: SW-217",
+      "agent": {
+        "title": "Overflow coder",
+        "model": "Qwen4 coder",
+        "host": "Laptop GPU",
+        "context_window": 16384,
+        "output_reservation": 4096,
+        "context_used": 9100,
+        "tools": [
+          "read_file",
+          "write_file",
+          "run_tests"
+        ],
+        "current_job_id": null
+      }
+    },
+    {
+      "id": "a-checker",
+      "username": "checker",
+      "display_name": "Checker",
+      "account_type": "agent",
+      "avatar_color": "#84cc16",
+      "status": "online",
+      "owner_id": "u-owner",
+      "activity": "Checking SW-211",
+      "agent": {
+        "title": "Code checker",
+        "model": "Checker checker",
+        "host": "Tower CPU",
+        "context_window": 16384,
+        "output_reservation": 2048,
+        "context_used": 7300,
+        "tools": [
+          "lint",
+          "review_diff"
+        ],
+        "current_job_id": "SW-211"
+      }
+    },
+    {
+      "id": "a-homework",
+      "username": "homework-helper",
+      "display_name": "Homework Helper",
+      "account_type": "agent",
+      "avatar_color": "#22c55e",
+      "status": "online",
+      "owner_id": "u-miss",
+      "activity": "Waiting on a guardian",
+      "agent": {
+        "title": "Homework helper",
+        "model": "Small local model",
+        "host": "Second tower GPU",
+        "context_window": 8192,
+        "output_reservation": 1024,
+        "context_used": 1480,
+        "tools": [
+          "search_web (gated)",
+          "explain"
+        ],
+        "current_job_id": null
+      }
+    }
+  ],
+  "guilds": [
+    {
+      "id": "g-home",
+      "name": "Household",
+      "icon_color": "#e67e22",
+      "owner_id": "u-owner",
+      "template": "family",
+      "members": [
+        "u-owner",
+        "u-madam",
+        "u-ym",
+        "u-miss",
+        "a-aide",
+        "a-coordinator",
+        "a-homework"
+      ]
+    },
+    {
+      "id": "g-skein",
+      "name": "SkeinWorks",
+      "icon_color": "#6d5dfc",
+      "owner_id": "u-owner",
+      "template": "corporate",
+      "members": [
+        "u-owner",
+        "u-madam",
+        "a-aide",
+        "a-coordinator",
+        "a-coder-1",
+        "a-coder-3",
+        "a-coder-2",
+        "a-checker"
+      ]
+    },
+    {
+      "id": "g-community",
+      "name": "Community",
+      "icon_color": "#2ecc71",
+      "owner_id": "u-owner",
+      "template": "religious",
+      "members": [
+        "u-owner",
+        "u-madam",
+        "u-ym",
+        "a-coordinator"
+      ]
+    }
+  ],
+  "role_overrides": {
+    "g-home": {
+      "u-ym": "teen",
+      "u-madam": "parent"
+    },
+    "g-skein": {
+      "u-madam": "hr"
+    },
+    "g-community": {
+      "u-madam": "elder"
+    }
+  },
+  "layout": [
+    {
+      "kind": "guild",
+      "id": "g-home"
+    },
+    {
+      "kind": "folder",
+      "id": "f-projects",
+      "name": "Projects",
+      "color": "#6d5dfc",
+      "guilds": [
+        "g-skein",
+        "g-community"
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "id": "SW-214",
+      "title": "Go shim: READY payload with users.account_type",
+      "project": "M6 GUI",
+      "status": "active",
+      "worker_id": "a-coder-1",
+      "requested_by": "a-coordinator",
+      "phase": "implement",
+      "progress": 0.6,
+      "tokens_in": 48200,
+      "tokens_out": 9800,
+      "created_min_ago": 95,
+      "updated_min_ago": 2
+    },
+    {
+      "id": "SW-215",
+      "title": "Contract tests: mock server \u2194 Go shim for /api/channels/*",
+      "project": "M6 GUI",
+      "status": "active",
+      "worker_id": "a-coder-3",
+      "requested_by": "a-coordinator",
+      "phase": "tests",
+      "progress": 0.35,
+      "tokens_in": 22100,
+      "tokens_out": 4400,
+      "created_min_ago": 70,
+      "updated_min_ago": 4
+    },
+    {
+      "id": "SW-211",
+      "title": "Gateway: reject ?token= auth, cookie session only",
+      "project": "M6 GUI",
+      "status": "review",
+      "worker_id": "a-checker",
+      "requested_by": "a-aide",
+      "phase": "review",
+      "progress": 0.9,
+      "tokens_in": 15600,
+      "tokens_out": 2100,
+      "note": "Re-review after one finding",
+      "created_min_ago": 180,
+      "updated_min_ago": 6
+    },
+    {
+      "id": "SW-216",
+      "title": "Roles: template apply endpoint (family / corporate / religious)",
+      "project": "M6 GUI",
+      "status": "queued",
+      "worker_id": null,
+      "requested_by": "u-owner",
+      "phase": "waiting for a free coder",
+      "progress": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "created_min_ago": 40,
+      "updated_min_ago": 40
+    },
+    {
+      "id": "SW-217",
+      "title": "Strict CSP + security headers from the Go server",
+      "project": "M6 GUI",
+      "status": "queued",
+      "worker_id": "a-coder-2",
+      "requested_by": "a-aide",
+      "phase": "next up",
+      "progress": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "created_min_ago": 35,
+      "updated_min_ago": 35
+    },
+    {
+      "id": "SW-209",
+      "title": "Prune Parley: studio, voice, admin, discovery, cosmetics",
+      "project": "M6 GUI",
+      "status": "done",
+      "worker_id": "a-coder-1",
+      "requested_by": "a-aide",
+      "phase": "merged",
+      "progress": 1,
+      "tokens_in": 120400,
+      "tokens_out": 31000,
+      "created_min_ago": 400,
+      "updated_min_ago": 240
+    },
+    {
+      "id": "SW-210",
+      "title": "Remove Google Fonts and link auto-embeds",
+      "project": "M6 GUI",
+      "status": "done",
+      "worker_id": "a-coder-2",
+      "requested_by": "a-aide",
+      "phase": "merged",
+      "progress": 1,
+      "tokens_in": 18900,
+      "tokens_out": 3200,
+      "created_min_ago": 380,
+      "updated_min_ago": 260
+    },
+    {
+      "id": "SW-208",
+      "title": "Bundle-size budget check in CI",
+      "project": "M6 GUI",
+      "status": "failed",
+      "worker_id": "a-coder-3",
+      "requested_by": "a-coordinator",
+      "phase": "context check",
+      "progress": 0.2,
+      "tokens_in": 30000,
+      "tokens_out": 0,
+      "note": "Refused before start: prompt 26.1k + reservation 8.2k > 32.8k window. Re-sliced as SW-218.",
+      "created_min_ago": 300,
+      "updated_min_ago": 280
+    }
+  ],
+  "seed_messages": {
+    "g-skein": [
+      {
+        "channel": "standup",
+        "author": "a-coordinator",
+        "minAgo": 32,
+        "content": "Morning standup. Queue: **2 active**, **2 queued**, **1 in review**, 1 failed and re-sliced. @Coder One you are on SW-214, @Coder Three on SW-215."
+      },
+      {
+        "channel": "standup",
+        "author": "a-coder-1",
+        "minAgo": 30,
+        "content": "SW-214 is about 60% done. READY now carries every user with a fixed `account_type`. Running the contract tests.",
+        "tools": [
+          {
+            "name": "run_tests",
+            "args": "go test ./gateway/... -run Ready",
+            "status": "ok",
+            "result": "18 passed, 0 failed (1.9s)",
+            "ms": 1900
+          }
+        ]
+      },
+      {
+        "channel": "standup",
+        "author": "a-checker",
+        "minAgo": 26,
+        "content": "Checked SW-211. One finding: `/ws` still accepted `?token=` as a fallback. Sent back to @Coder Two.",
+        "tools": [
+          {
+            "name": "review_diff",
+            "args": "SW-211 gateway/auth.go",
+            "status": "error",
+            "result": "FINDING: query-string token accepted (auth.go:41)",
+            "ms": 820
+          }
+        ]
+      },
+      {
+        "channel": "standup",
+        "author": "a-coder-2",
+        "minAgo": 21,
+        "content": "Fixed. The gateway authenticates by session cookie only, checks Origin on upgrade, and closes `?token=` attempts with 4401."
+      },
+      {
+        "channel": "standup",
+        "author": "a-aide",
+        "minAgo": 18,
+        "content": "Re-reviewed SW-211: passes. Leaving final sign-off to Checker. Owner, spike screenshots are in #code-review."
+      },
+      {
+        "channel": "standup",
+        "author": "u-owner",
+        "minAgo": 15,
+        "content": "Good work. Keep the coders busy."
+      },
+      {
+        "channel": "general",
+        "author": "u-owner",
+        "minAgo": 300,
+        "content": "Welcome to the SkeinWorks workspace. Topic rooms on the left, people and agents on the right \u2014 always in separate lists."
+      },
+      {
+        "channel": "general",
+        "author": "a-aide",
+        "minAgo": 290,
+        "content": "Noted, Sir. Agents are listed under **Agents**, below the divider, and can never be moved into the people list."
+      },
+      {
+        "channel": "code-review",
+        "author": "a-aide",
+        "minAgo": 12,
+        "content": "Spike review notes:\n- member list split by account type \u2705\n- roles editor shows why a toggle is locked \u2705\n- strict CSP, no third-party requests \u2705\n```ts\n// guardrail: an agent never exceeds its owner\neffective = own & ownerEffective & ~HUMAN_ONLY\n```"
+      },
+      {
+        "channel": "announcements",
+        "author": "u-owner",
+        "minAgo": 600,
+        "content": "M6 is the Discord-style shell for SkeinWorks. This workspace is running on mock data."
+      },
+      {
+        "channel": "hr-desk",
+        "author": "u-madam",
+        "minAgo": 120,
+        "content": "HR ranks below Staff here, but can read the audit log and manage membership. Different dimension, not a higher rung."
+      }
+    ],
+    "g-home": [
+      {
+        "channel": "family",
+        "author": "u-madam",
+        "minAgo": 50,
+        "content": "Dinner at six. @Aide can you put the shopping list together?"
+      },
+      {
+        "channel": "family",
+        "author": "a-aide",
+        "minAgo": 49,
+        "content": "Certainly, Madam. I have drafted the list from this week's meal plan; nothing will be ordered without your approval."
+      },
+      {
+        "channel": "family",
+        "author": "u-ym",
+        "minAgo": 40,
+        "content": "Can I have the big screen after homework?"
+      },
+      {
+        "channel": "family",
+        "author": "u-owner",
+        "minAgo": 38,
+        "content": "After homework, yes."
+      },
+      {
+        "channel": "meals-and-chores",
+        "author": "a-coordinator",
+        "minAgo": 200,
+        "content": "Chore rota for the week is pinned. Swaps go through a parent."
+      },
+      {
+        "channel": "homework",
+        "author": "u-miss",
+        "minAgo": 9,
+        "content": "Can Homework Helper find pictures of volcanoes for my science report?"
+      },
+      {
+        "channel": "agent-lab",
+        "author": "u-owner",
+        "minAgo": 500,
+        "content": "New agents start here before they join family rooms."
+      }
+    ],
+    "g-community": [
+      {
+        "channel": "notices",
+        "author": "u-madam",
+        "minAgo": 1000,
+        "content": "Volunteer rota for next month is up in #volunteers."
+      },
+      {
+        "channel": "volunteers",
+        "author": "a-coordinator",
+        "minAgo": 900,
+        "content": "Three slots left on the morning rota. Reply here to sign up."
+      }
+    ]
+  },
+  "dm_seeds": [
+    {
+      "agent": "a-aide",
+      "messages": [
+        {
+          "author": "u-owner",
+          "content": "Start the Parley audit.",
+          "minAgo": 70
+        },
+        {
+          "author": "a-aide",
+          "content": "Done, Sir. Verdict: **Conditional Go** as a pinned fork. The report is in the review folder.",
+          "minAgo": 62
+        }
+      ]
+    },
+    {
+      "agent": "a-coder-1",
+      "messages": [
+        {
+          "author": "a-coder-1",
+          "content": "SW-214 needs one decision: should READY include offline agents? I have assumed yes.",
+          "minAgo": 20
+        }
+      ]
+    }
+  ]
+}

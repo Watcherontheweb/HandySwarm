@@ -1,0 +1,39 @@
+# skein-collector.service - community benchmark collector and signed feed server.
+# Strict zero-IP-logging policy: skein-collector never reads, stores, or logs
+# client IP addresses or identifying headers, and never holds a private signing
+# key. Paths use %S specifiers only, never a literal home directory.
+[Unit]
+Description=Skein community benchmark collector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=skein-collector
+Group=skein-collector
+ExecStart=/usr/bin/skein-collector serve -listen 127.0.0.1:8790 -state %S/skein/collector -pub-key %S/skein/collector/feed.pub -signed-feed %S/skein/collector/feed.signed.json -signed-standards %S/skein/collector/standards.signed.json
+WorkingDirectory=%S/skein/collector
+Restart=on-failure
+TimeoutStopSec=30s
+StateDirectory=skein/collector
+ReadWritePaths=%S/skein/collector
+
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+RestrictNamespaces=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryDenyWriteExecute=yes
+DevicePolicy=closed
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

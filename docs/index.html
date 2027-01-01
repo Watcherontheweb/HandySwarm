@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download HandySwarm</title>
+  <style>
+    body { margin: 0; font-family: Georgia, serif; background: #111; color: #f5f0e1; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem; }
+    img { width: 96px; height: 96px; border-radius: 16px; }
+    h1 { font-weight: normal; margin: 1rem 0 0.25rem; }
+    p { line-height: 1.5; }
+    a { color: #f0d48a; }
+    ul { padding-left: 1.2rem; }
+    li { margin: 0.6rem 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-bottom: 2rem; }
+    nav a[aria-current="page"] { text-decoration: none; font-weight: bold; }
+    .note { color: #cfc6b0; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Download</a>
+      <a href="roadmap.html">Roadmap</a>
+    </nav>
+    <img src="handyswarm-icon.svg" alt="HandySwarm bee logo">
+    <h1>HandySwarm</h1>
+    <p>Version 0.1.0-alpha. Download the installer for your computer from GitHub Releases.</p>
+    <p id="pending" class="note" hidden>Downloads are not available yet.</p>
+    <ul id="downloads">
+      <li><a id="win" href="#downloads">Windows setup</a> — <code>HandySwarm-0.1.0-alpha-windows-x86_64-setup.exe</code></li>
+      <li><a id="linux" href="#downloads">Linux installer</a> — <code>HandySwarm-0.1.0-alpha-linux-x86_64-installer.sh</code></li>
+      <li><a id="tar" href="#downloads">Linux archive</a> — <code>HandySwarm-0.1.0-alpha-linux-x86_64.tar.gz</code></li>
+      <li><a id="portable" href="#downloads">Windows portable installer</a> — <code>HandySwarm-0.1.0-alpha-windows-x86_64.exe</code></li>
+    </ul>
+    <p class="note">The Windows installer is not code-signed yet. If Windows shows “Windows protected your PC”, click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+    <p class="note"><a id="all" href="#downloads">All releases</a></p>
+  </main>
+  <script>
+    // Set these three values before publishing. This is the only place to change them.
+    var DOWNLOAD_CONFIG = {
+      githubOwner: "Watcherontheweb",
+      githubRepo: "HandySwarm",
+      releaseTag: "v0.1.0-alpha"
+    };
+
+    (function () {
+      var c = DOWNLOAD_CONFIG;
+      if (!c.githubOwner || c.githubOwner === "YOUR-GITHUB-OWNER" || !c.githubRepo) {
+        document.getElementById("pending").hidden = false;
+        return;
+      }
+      var repo = "https://github.com/" + encodeURIComponent(c.githubOwner) + "/" + encodeURIComponent(c.githubRepo);
+      var base = repo + "/releases";
+      var files = {
+        win: "HandySwarm-0.1.0-alpha-windows-x86_64-setup.exe",
+        linux: "HandySwarm-0.1.0-alpha-linux-x86_64-installer.sh",
+        tar: "HandySwarm-0.1.0-alpha-linux-x86_64.tar.gz",
+        portable: "HandySwarm-0.1.0-alpha-windows-x86_64.exe"
+      };
+      Object.keys(files).forEach(function (id) {
+        document.getElementById(id).href = base + "/download/" + encodeURIComponent(c.releaseTag) + "/" + files[id];
+      });
+      document.getElementById("all").href = base;
+    })();
+  </script>
+</body>
+</html>

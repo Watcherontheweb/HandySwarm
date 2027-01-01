@@ -1,0 +1,43 @@
+backend/target
+frontend/node_modules
+frontend/dist
+.env
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*
+frontend/e2e/out/
+backups/
+# Instance assets mounted into the backend (ASSETS_PATH) and local media: never committed.
+/assets/
+/media/
+secrets/
+desktop/dist/
+*.jks
+
+# Go shim build output
+backend/bin/
+backend/*.db
+backend/*.db-wal
+backend/*.db-shm
+
+# Desktop app build output
+desktop/bin/
+
+# Generated frontend compile output
+frontend/.bundle-src/
+frontend/.bundle-tests/
+frontend/.bundle-seed/
+desktop/build/stage/
+desktop/build/windows/installer/payload.zip
+
+# Local build output left in the source folders: never commit it.
+/backend/skein-node
+/backend/skein-node.exe
+/backend/cmd/skein-node/skein-node
+/backend/cmd/skein-node/skein-node.exe
+__pycache__/
+*.pyc

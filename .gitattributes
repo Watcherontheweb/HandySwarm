@@ -1,0 +1,6 @@
+# Internal material kept in the development repository but left out of
+# the public export created with git archive.
+/FIX-NOTES.md export-ignore
+/BATTERY-RESULTS.md export-ignore
+/docs/specs/approval-fatigue.md export-ignore
+/screenshots/ export-ignore

@@ -1,0 +1,44 @@
+{
+  "comment": "Proof-of-possession golden vectors shared by backend/internal/server (Go) and frontend/src/lib/pop.test.ts. Synthetic key. Both sides must reproduce every byte.",
+  "label": "skein-pop-v1",
+  "seed_hex": "2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a",
+  "public_key": "GX9rI-FshTLGq8g4-s1ep4m-DHaykgM0A5v6iz02jWE",
+  "connect": {
+    "method": "GET",
+    "path": "ws/connect"
+  },
+  "frame": {
+    "method": "FRAME",
+    "prefix": "frame/"
+  },
+  "vectors": [
+    {
+      "nonce": "n-0001",
+      "method": "GET",
+      "path": "/api/auth/session",
+      "preimage_hex": "736b65696e2d706f702d76317c6e2d303030317c4745547c2f6170692f617574682f73657373696f6e",
+      "sig": "gi0WtIPRr97x6ZGnig_1EufBl7Chidx2oms26UPtWHpL-OtgLEggyoewHcUKEH_ZBshKaTICsMvDBfnrgJPgAA"
+    },
+    {
+      "nonce": "n-0002",
+      "method": "POST",
+      "path": "/api/messages",
+      "preimage_hex": "736b65696e2d706f702d76317c6e2d303030327c504f53547c2f6170692f6d65737361676573",
+      "sig": "lUvLCY1n_spf2sUeo5Iozcwm43t-XfRki9XvGWlGnzSFca2dSrmJsucKbyc7fDT8MsB8aSCMgHZWbY4i8ZV3AQ"
+    },
+    {
+      "nonce": "n-0003",
+      "method": "GET",
+      "path": "ws/connect",
+      "preimage_hex": "736b65696e2d706f702d76317c6e2d303030337c4745547c77732f636f6e6e656374",
+      "sig": "ewSSDil-WXWCEiF3vPb3TVEXu4WARcbX5YGouF5BDebEtwBJ8oHRm8iP2Th21fudPCvMs-QDGsyoZDShzcgwCw"
+    },
+    {
+      "nonce": "n-0004",
+      "method": "FRAME",
+      "path": "frame/message.send",
+      "preimage_hex": "736b65696e2d706f702d76317c6e2d303030347c4652414d457c6672616d652f6d6573736167652e73656e64",
+      "sig": "5-dpFs3PLF3tUh3lhXLxFqFKeY20z5nPeBWW6sZOBL2Rf1cmuvPeuqZqFkCJSRS35flSHaLibjJz__QnpglbAw"
+    }
+  ]
+}

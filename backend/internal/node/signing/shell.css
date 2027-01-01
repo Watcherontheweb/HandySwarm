@@ -1,0 +1,194 @@
+/* shell.css is the minimal signing page stylesheet. */
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 40rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+h1 {
+  font-size: 1.25rem;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0;
+  font-family: monospace;
+  overflow-wrap: anywhere;
+}
+
+button {
+  font: inherit;
+  padding: 0.4rem 1rem;
+  margin-right: 0.5rem;
+}
+
+/* Passkey sign-in popup. Other signing pages keep the styles above. */
+html[data-signin-shell] {
+  --color-bg-0: #000000;
+  --color-bg-1: #16181c;
+  --color-line: #2f3336;
+  --color-hover: #2f3336;
+  --color-text-0: #ffffff;
+  --color-text-1: #d4d4d4;
+  --color-text-2: #9a9a9a;
+  --color-accent: #3a3a3a;
+  --color-accent-hover: #4d4d4d;
+  --color-success: #3ccf7d;
+  --color-danger: #f0506e;
+  --color-warn: #f6b53d;
+  color-scheme: dark;
+  background: var(--color-bg-0);
+}
+html[data-signin-shell][data-theme="light"] {
+  --color-bg-0: #f3f3f3;
+  --color-bg-1: #fafafa;
+  --color-line: #c6c6c6;
+  --color-hover: #eaeaea;
+  --color-text-0: #000000;
+  --color-text-1: #262626;
+  --color-text-2: #555555;
+  --color-accent: #111111;
+  --color-accent-hover: #262626;
+  --color-success: #064e3b;
+  --color-danger: #881337;
+  --color-warn: #713f12;
+  color-scheme: light;
+}
+html[data-signin-shell],
+html[data-signin-shell] * { box-sizing: border-box; }
+html[data-signin-shell] body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-items: safe center;
+  padding: 1rem;
+  background: var(--color-bg-0);
+  color: var(--color-text-0);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+html[data-signin-shell] main[data-signin-page] {
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 1.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: var(--color-bg-1);
+  overflow-wrap: anywhere;
+}
+html[data-signin-shell] [hidden] { display: none !important; }
+#signin-brand { display: flex; align-items: center; gap: .75rem; font-size: 1rem; font-weight: 700; }
+#signin-brand svg { display: block; width: 36px; height: 36px; flex: none; }
+#signin-brand .signin-logo-bg, #signin-brand .signin-logo-detail { fill: #000000; }
+#signin-brand .signin-logo-mark { fill: #ffffff; }
+html[data-signin-shell][data-theme="light"] #signin-brand svg { filter: invert(1); }
+html[data-signin-shell] h1#signin-heading { margin: 1.5rem 0 1rem; font-size: 1.5rem; line-height: 2rem; font-weight: 700; letter-spacing: -.025em; }
+#signin-summary {
+  display: grid;
+  grid-template-columns: minmax(5rem, auto) minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: .25rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: .5rem;
+  background: var(--color-bg-0);
+  font-size: .875rem;
+}
+#signin-summary dt, #signin-summary dd { padding-block: .625rem; }
+#signin-summary dt:nth-of-type(n+2), #signin-summary dd:nth-of-type(n+2) { border-top: 1px solid var(--color-line); }
+#signin-summary dt, #signin-security dt { color: var(--color-text-2); font-weight: 400; }
+html[data-signin-shell] #signin-summary dd { color: var(--color-text-0); font-family: inherit; font-weight: 500; }
+#signin-details { margin-top: .5rem; font-size: .875rem; }
+#signin-details summary { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 36px; padding: .375rem 0; color: var(--color-text-1); cursor: pointer; list-style: none; border-radius: .375rem; }
+#signin-details summary::-webkit-details-marker { display: none; }
+#signin-details summary::after { content: ""; width: .45rem; height: .45rem; flex: none; margin-inline-end: .375rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); }
+#signin-details[open] summary::after { transform: rotate(225deg) translate(-1px, -1px); }
+#signin-security { display: grid; grid-template-columns: minmax(0, 1fr); gap: .125rem; margin: .25rem 0 .5rem; padding: .75rem 1rem; border: 1px solid var(--color-line); border-radius: .5rem; }
+#signin-security dd { margin-bottom: .5rem; color: var(--color-text-0); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .8125rem; overflow-wrap: anywhere; }
+#signin-security dd:last-child { margin-bottom: 0; }
+#signin-notice { display: flex; align-items: flex-start; gap: .625rem; margin-top: .75rem; padding: .75rem; border: 1px solid var(--color-line); border-radius: .5rem; font-size: .875rem; line-height: 1.5; color: var(--color-text-1); }
+#signin-notice p { margin: 0; }
+html[data-signin-shell] #signin-status-title { margin-bottom: .125rem; color: var(--color-text-0); font-weight: 600; }
+#signin-indicator { position: relative; display: inline-block; flex: none; width: 1.125rem; height: 1.125rem; margin-top: .125rem; border: 1.5px solid var(--color-text-2); border-radius: 50%; }
+#signin-indicator::after { content: ""; position: absolute; inset: 5px; background: var(--color-text-2); border-radius: 50%; }
+#signin-notice[data-state="waiting"] #signin-indicator { border-color: var(--color-text-1); border-right-color: transparent; animation: signin-spin .8s linear infinite; }
+#signin-notice[data-state="waiting"] #signin-indicator::after { display: none; }
+#signin-notice[data-state="success"] #signin-indicator { background: var(--color-success); border-color: var(--color-success); }
+html[data-signin-shell] #signin-notice[data-state="success"] #signin-indicator::after { inset: 2px 4px 5px 4px; background: none; border: solid var(--color-bg-1); border-width: 0 2px 2px 0; border-radius: 0; transform: rotate(45deg); }
+#signin-notice[data-state="error"] #signin-indicator, #signin-notice[data-state="error"] #signin-indicator::after { border-color: var(--color-danger); }
+#signin-notice[data-state="error"] #signin-indicator::after { background: var(--color-danger); }
+#signin-notice[data-state="warning"] #signin-indicator { border-color: var(--color-warn); }
+#signin-notice[data-state="warning"] #signin-indicator::after { background: var(--color-warn); }
+#signin-actions { display: flex; flex-direction: column; gap: .625rem; margin-top: 1rem; }
+html[data-signin-shell] main button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: .625rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: .5rem;
+  background: transparent;
+  color: var(--color-text-0);
+  font: inherit;
+  font-size: .875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color .15s;
+}
+html[data-signin-shell] main :is(#signin-approve, #signin-back) { background: var(--color-accent); border-color: var(--color-text-2); color: #fff; }
+html[data-signin-shell] main #signin-back { margin-top: 1rem; }
+html[data-signin-shell] main button:disabled { opacity: .65; cursor: not-allowed; }
+@media (hover: hover) {
+  html[data-signin-shell] main button:not(:disabled):hover { background: var(--color-hover); }
+  html[data-signin-shell] main :is(#signin-approve, #signin-back):not(:disabled):hover { background: var(--color-accent-hover); }
+}
+html[data-signin-shell] :is(button, summary):focus-visible { outline: 2px solid var(--color-text-0); outline-offset: 2px; }
+@keyframes signin-spin { to { transform: rotate(360deg); } }
+@media (max-width: 400px) {
+  html[data-signin-shell] body { padding: .75rem; }
+  html[data-signin-shell] main[data-signin-page] { padding: 1.25rem; }
+  #signin-summary { grid-template-columns: minmax(4.5rem, .8fr) minmax(0, 1.2fr); padding-inline: .75rem; }
+}
+@media (max-width: 640px), (pointer: coarse) {
+  #signin-details summary { min-height: 44px; }
+}
+@media (max-height: 680px) {
+  html[data-signin-shell] body { padding-block: .5rem; }
+  html[data-signin-shell] main[data-signin-page] { padding: 1.25rem 1.5rem; }
+  html[data-signin-shell] h1#signin-heading { margin: .875rem 0 .75rem; font-size: 1.25rem; line-height: 1.75rem; }
+  #signin-summary dt, #signin-summary dd { padding-block: .375rem; }
+  #signin-notice { margin-top: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-signin-shell] *, html[data-signin-shell] *::before, html[data-signin-shell] *::after { animation: none !important; transition: none !important; }
+}
+
+#signin-summary { column-gap: 1rem; }
+#signin-close-hint { margin: .75rem 0 0; color: var(--color-text-1); font-size: .875rem; text-align: center; }

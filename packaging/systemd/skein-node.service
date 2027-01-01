@@ -1,0 +1,40 @@
+# skein-node.service - the household node (with direct in-process GUI serving).
+# Single-user by default. Nothing here is approved by a timer, an agent or the
+# server; signed actions lift restrictions, not schedules. Paths use %h and %S
+# specifiers only, never a literal home directory.
+[Unit]
+Description=Skein household node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+User=skein-node
+Group=skein-node
+ExecStart=/usr/bin/skein-node serve -state %S/skein/node -gui-listen 127.0.0.1:8787 -dist /usr/share/skein/dist -gui-db %S/skein/node/gui/app.db
+WorkingDirectory=%S/skein/node
+Restart=on-failure
+TimeoutStopSec=30s
+StateDirectory=skein/node
+ReadOnlyPaths=/usr/share/skein/dist
+ReadWritePaths=%S/skein/node
+
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+RestrictNamespaces=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryDenyWriteExecute=yes
+DevicePolicy=closed
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

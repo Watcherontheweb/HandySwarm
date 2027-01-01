@@ -1,0 +1,13 @@
+{
+  "node": {
+    "state": "state",
+    "socket": "state/run/node.sock",
+    "signing_host": "sign.example",
+    "dist": "frontend/dist",
+    "port": 0
+  },
+  "device_tier": "personal",
+  "background_mode": false,
+  "quit_policy": "allowed",
+  "start_hidden": false
+}

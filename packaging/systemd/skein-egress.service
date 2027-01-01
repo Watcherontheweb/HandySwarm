@@ -1,0 +1,36 @@
+# skein-egress.service - the egress proxy.
+# Default deny: it only reaches the exact URLs a signed action approved. No
+# timer decides anything here.
+[Unit]
+Description=Skein egress proxy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=skein-egress
+Group=skein-egress
+ExecStart=/usr/bin/skein-egress --policy %S/skein/egress/policy.json
+WorkingDirectory=%S/skein/egress
+StateDirectory=skein/egress
+ReadWritePaths=%S/skein/egress
+
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+RestrictNamespaces=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryDenyWriteExecute=yes
+DevicePolicy=closed
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,2814 @@
+{
+ "a-homework": {
+  "user_id": "a-homework",
+  "users": [
+   {
+    "id": "a-aide",
+    "username": "aide",
+    "display_name": "Aide",
+    "account_type": "agent",
+    "avatar_color": "#475569",
+    "status": "online",
+    "activity": "Reviewing SW-211",
+    "owner_id": "u-owner",
+    "agent": {
+     "title": "Butler \u00b7 senior reviewer",
+     "model": "Cloud assistant",
+     "host": "Cloud",
+     "context_window": 200000,
+     "output_reservation": 16000,
+     "context_used": 61400,
+     "tools": [
+      "read_file",
+      "review_diff",
+      "web_fetch",
+      "queue_job"
+     ],
+     "current_job_id": "SW-211"
+    }
+   },
+   {
+    "id": "a-coordinator",
+    "username": "coordinator",
+    "display_name": "Coordinator",
+    "account_type": "agent",
+    "avatar_color": "#7c3aed",
+    "status": "online",
+    "activity": "Coordinating the queue",
+    "owner_id": "u-owner",
+    "agent": {
+     "title": "Local coordinator",
+     "model": "Qwen4 via Hermes",
+     "host": "Tower GPU \u00b7 slot 2",
+     "context_window": 32768,
+     "output_reservation": 4096,
+     "context_used": 18200,
+     "tools": [
+      "queue_job",
+      "assign_worker",
+      "digest"
+     ]
+    }
+   },
+   {
+    "id": "a-homework",
+    "username": "homework-helper",
+    "display_name": "Homework Helper",
+    "account_type": "agent",
+    "avatar_color": "#22c55e",
+    "status": "online",
+    "activity": "Waiting on a guardian",
+    "owner_id": "u-miss",
+    "agent": {
+     "title": "Homework helper",
+     "model": "Small local model",
+     "host": "Second tower GPU",
+     "context_window": 8192,
+     "output_reservation": 1024,
+     "context_used": 1480,
+     "tools": [
+      "search_web (gated)",
+      "explain"
+     ]
+    }
+   },
+   {
+    "id": "u-madam",
+    "username": "madam",
+    "display_name": "Madam",
+    "account_type": "human",
+    "avatar_color": "#e91e63",
+    "status": "online"
+   },
+   {
+    "id": "u-miss",
+    "username": "miss",
+    "display_name": "Miss",
+    "account_type": "human",
+    "avatar_color": "#1abc9c",
+    "status": "online",
+    "guardian_id": "u-madam",
+    "is_minor": true
+   },
+   {
+    "id": "u-owner",
+    "username": "owner",
+    "display_name": "Owner",
+    "account_type": "human",
+    "avatar_color": "#6d5dfc",
+    "status": "online",
+    "activity": "Reviewing the M6 spike"
+   },
+   {
+    "id": "u-ym",
+    "username": "young-master",
+    "display_name": "Young Master",
+    "account_type": "human",
+    "avatar_color": "#3498db",
+    "status": "idle",
+    "guardian_id": "u-owner",
+    "is_minor": true
+   }
+  ],
+  "guilds": [
+   {
+    "id": "g-home",
+    "name": "Household",
+    "icon_color": "#e67e22",
+    "owner_id": "u-owner",
+    "template": "family"
+   }
+  ],
+  "channels": [
+   {
+    "id": "c-rt",
+    "guild_id": "g-home",
+    "name": "Home",
+    "kind": "category",
+    "parent_id": null,
+    "position": 0
+   },
+   {
+    "id": "c-ru",
+    "guild_id": "g-home",
+    "name": "family",
+    "kind": "text",
+    "parent_id": "c-rt",
+    "position": 1,
+    "topic": "Everyone in the house",
+    "agent_ids": [
+     "a-aide"
+    ]
+   },
+   {
+    "id": "c-rv",
+    "guild_id": "g-home",
+    "name": "meals-and-chores",
+    "kind": "text",
+    "parent_id": "c-rt",
+    "position": 2,
+    "topic": "Who is doing what this week",
+    "agent_ids": [
+     "a-coordinator"
+    ]
+   },
+   {
+    "id": "c-rw",
+    "guild_id": "g-home",
+    "name": "Kids",
+    "kind": "category",
+    "parent_id": null,
+    "position": 3
+   },
+   {
+    "id": "c-rx",
+    "guild_id": "g-home",
+    "name": "homework",
+    "kind": "text",
+    "parent_id": "c-rw",
+    "position": 4,
+    "topic": "Homework help with an agent; parents can see everything here",
+    "agent_ids": [
+     "a-homework"
+    ]
+   },
+   {
+    "id": "c-ry",
+    "guild_id": "g-home",
+    "name": "Agents",
+    "kind": "category",
+    "parent_id": null,
+    "position": 5
+   },
+   {
+    "id": "c-rz",
+    "guild_id": "g-home",
+    "name": "agent-lab",
+    "kind": "text",
+    "parent_id": "c-ry",
+    "position": 6,
+    "topic": "Try new agents before they join the family rooms"
+   }
+  ],
+  "roles": [
+   {
+    "id": "g-home",
+    "guild_id": "g-home",
+    "name": "@everyone",
+    "color": null,
+    "position": 0,
+    "permissions": 5,
+    "hoist": false,
+    "scope": "any"
+   },
+   {
+    "id": "g-home-r-adult",
+    "guild_id": "g-home",
+    "name": "Adult",
+    "color": "#3498db",
+    "position": 4,
+    "permissions": 221199,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-home-r-child",
+    "guild_id": "g-home",
+    "name": "Child",
+    "color": "#1abc9c",
+    "position": 2,
+    "permissions": 8207,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-home-r-head",
+    "guild_id": "g-home",
+    "name": "Head of Household",
+    "color": "#f1c40f",
+    "position": 6,
+    "permissions": 1048575,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-home-r-helper",
+    "guild_id": "g-home",
+    "name": "Household Agent",
+    "color": "#2dd4bf",
+    "position": 1,
+    "permissions": 213007,
+    "hoist": false,
+    "scope": "agent"
+   },
+   {
+    "id": "g-home-r-parent",
+    "guild_id": "g-home",
+    "name": "Parent",
+    "color": "#e67e22",
+    "position": 5,
+    "permissions": 783087,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-home-r-teen",
+    "guild_id": "g-home",
+    "name": "Teen",
+    "color": "#9b59b6",
+    "position": 3,
+    "permissions": 8207,
+    "hoist": true,
+    "scope": "human"
+   }
+  ],
+  "members": [
+   {
+    "guild_id": "g-home",
+    "user_id": "a-aide",
+    "roles": [
+     "g-home-r-helper"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "a-coordinator",
+    "roles": [
+     "g-home-r-helper"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "a-homework",
+    "roles": [
+     "g-home-r-helper"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "u-madam",
+    "roles": [
+     "g-home-r-parent"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "u-miss",
+    "roles": [
+     "g-home-r-child"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "u-owner",
+    "roles": [
+     "g-home-r-head"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "u-ym",
+    "roles": [
+     "g-home-r-teen"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   }
+  ],
+  "layout": [
+   {
+    "kind": "guild",
+    "id": "g-home"
+   }
+  ],
+  "approvals": [
+   {
+    "id": "ap-1",
+    "guild_id": "g-home",
+    "channel_id": "c-rx",
+    "requester_id": "a-homework",
+    "approver_id": "u-madam",
+    "summary": "Web Access for one search: \"volcano pictures for a school report\"",
+    "reason": "Homework Helper acts for Miss (a minor), so only their guardian may approve",
+    "status": "pending",
+    "created_at": "2027-01-15T07:52:00.000Z"
+   }
+  ],
+  "jobs": [
+   {
+    "id": "HW-1",
+    "title": "volcano pictures for a school report",
+    "project": "Homework",
+    "status": "awaiting_approval",
+    "worker_id": "a-homework",
+    "requested_by": "u-miss",
+    "phase": "awaiting approval",
+    "progress": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "created_at": "2027-01-15T07:52:00.000Z",
+    "updated_at": "2027-01-15T07:52:00.000Z",
+    "note": "Waiting for Madam: Homework Helper acts for Miss (a minor), so only their guardian may approve",
+    "kind": "mention",
+    "guild_id": "g-home",
+    "channel_id": "c-rx",
+    "agent_id": "a-homework",
+    "prompt": "Can you find volcano pictures for my school report?",
+    "plan": [
+     {
+      "name": "search_web",
+      "args": "\"volcano pictures for kids\" safe=strict",
+      "need": 196608
+     }
+    ],
+    "need": 196608,
+    "approval_id": "ap-1",
+    "history": [
+     {
+      "status": "awaiting_approval",
+      "at": "2027-01-15T07:52:00.000Z",
+      "note": "held for Madam"
+     }
+    ]
+   }
+  ]
+ },
+ "u-madam": {
+  "user_id": "u-madam",
+  "users": [
+   {
+    "id": "a-aide",
+    "username": "aide",
+    "display_name": "Aide",
+    "account_type": "agent",
+    "avatar_color": "#475569",
+    "status": "online",
+    "activity": "Reviewing SW-211",
+    "owner_id": "u-owner",
+    "agent": {
+     "title": "Butler \u00b7 senior reviewer",
+     "model": "Cloud assistant",
+     "host": "Cloud",
+     "context_window": 200000,
+     "output_reservation": 16000,
+     "context_used": 61400,
+     "tools": [
+      "read_file",
+      "review_diff",
+      "web_fetch",
+      "queue_job"
+     ],
+     "current_job_id": "SW-211"
+    }
+   },
+   {
+    "id": "a-checker",
+    "username": "checker",
+    "display_name": "Checker",
+    "account_type": "agent",
+    "avatar_color": "#84cc16",
+    "status": "online",
+    "activity": "Checking SW-211",
+    "owner_id": "u-owner",
+    "agent": {
+     "title": "Code checker",
+     "model": "Checker checker",
+     "host": "Tower CPU",
+     "context_window": 16384,
+     "output_reservation": 2048,
+     "context_used": 7300,
+     "tools": [
+      "lint",
+      "review_diff"
+     ],
+     "current_job_id": "SW-211"
+    }
+   },
+   {
+    "id": "a-coder-1",
+    "username": "coder-1",
+    "display_name": "Coder One",
+    "account_type": "agent",
+    "avatar_color": "#0ea5e9",
+    "status": "busy",
+    "activity": "SW-214 \u00b7 implement",
+    "owner_id": "u-owner",
+    "agent": {
+     "title": "Senior coder",
+     "model": "Qwen4 coder",
+     "host": "Tower GPU \u00b7 slot 1",
+     "context_window": 32768,
+     "output_reservation": 8192,
+     "context_used": 21500,
+     "tools": [
+      "read_file",
+      "write_file",
+      "run_tests"
+     ],
+     "current_job_id": "SW-214"
+    }
+   },
+   {
+    "id": "a-coder-2",
+    "username": "coder-2",
+    "display_name": "Coder Two",
+    "account_type": "agent",
+    "avatar_color": "#f97316",
+    "status": "idle",
+    "activity": "Next: SW-217",
+    "owner_id": "u-owner",
+    "agent": {
+     "title": "Overflow coder",
+     "model": "Qwen4 coder",
+     "host": "Laptop GPU",
+     "context_window": 16384,
+     "output_reservation": 4096,
+     "context_used": 9100,
+     "tools": [
+      "read_file",
+      "write_file",
+      "run_tests"
+     ]
+    }
+   },
+   {
+    "id": "a-coder-3",
+    "username": "coder-3",
+    "display_name": "Coder Three",
+    "account_type": "agent",
+    "avatar_color": "#14b8a6",
+    "status": "busy",
+    "activity": "SW-215 \u00b7 tests",
+    "owner_id": "u-owner",
+    "agent": {
+     "title": "Coder",
+     "model": "Qwen4 coder",
+     "host": "Second tower GPU",
+     "context_window": 32768,
+     "output_reservation": 8192,
+     "context_used": 12050,
+     "tools": [
+      "read_file",
+      "write_file",
+      "run_tests"
+     ],
+     "current_job_id": "SW-215"
+    }
+   },
+   {
+    "id": "a-coordinator",
+    "username": "coordinator",
+    "display_name": "Coordinator",
+    "account_type": "agent",
+    "avatar_color": "#7c3aed",
+    "status": "online",
+    "activity": "Coordinating the queue",
+    "owner_id": "u-owner",
+    "agent": {
+     "title": "Local coordinator",
+     "model": "Qwen4 via Hermes",
+     "host": "Tower GPU \u00b7 slot 2",
+     "context_window": 32768,
+     "output_reservation": 4096,
+     "context_used": 18200,
+     "tools": [
+      "queue_job",
+      "assign_worker",
+      "digest"
+     ]
+    }
+   },
+   {
+    "id": "a-homework",
+    "username": "homework-helper",
+    "display_name": "Homework Helper",
+    "account_type": "agent",
+    "avatar_color": "#22c55e",
+    "status": "online",
+    "activity": "Waiting on a guardian",
+    "owner_id": "u-miss",
+    "agent": {
+     "title": "Homework helper",
+     "model": "Small local model",
+     "host": "Second tower GPU",
+     "context_window": 8192,
+     "output_reservation": 1024,
+     "context_used": 1480,
+     "tools": [
+      "search_web (gated)",
+      "explain"
+     ]
+    }
+   },
+   {
+    "id": "u-madam",
+    "username": "madam",
+    "display_name": "Madam",
+    "account_type": "human",
+    "avatar_color": "#e91e63",
+    "status": "online"
+   },
+   {
+    "id": "u-miss",
+    "username": "miss",
+    "display_name": "Miss",
+    "account_type": "human",
+    "avatar_color": "#1abc9c",
+    "status": "online",
+    "guardian_id": "u-madam",
+    "is_minor": true
+   },
+   {
+    "id": "u-owner",
+    "username": "owner",
+    "display_name": "Owner",
+    "account_type": "human",
+    "avatar_color": "#6d5dfc",
+    "status": "online",
+    "activity": "Reviewing the M6 spike"
+   },
+   {
+    "id": "u-ym",
+    "username": "young-master",
+    "display_name": "Young Master",
+    "account_type": "human",
+    "avatar_color": "#3498db",
+    "status": "idle",
+    "guardian_id": "u-owner",
+    "is_minor": true
+   }
+  ],
+  "guilds": [
+   {
+    "id": "g-community",
+    "name": "Community",
+    "icon_color": "#2ecc71",
+    "owner_id": "u-owner",
+    "template": "religious"
+   },
+   {
+    "id": "g-home",
+    "name": "Household",
+    "icon_color": "#e67e22",
+    "owner_id": "u-owner",
+    "template": "family"
+   },
+   {
+    "id": "g-skein",
+    "name": "SkeinWorks",
+    "icon_color": "#6d5dfc",
+    "owner_id": "u-owner",
+    "template": "corporate"
+   }
+  ],
+  "channels": [
+   {
+    "id": "c-m6-spike",
+    "guild_id": "g-skein",
+    "name": "m6-gui-spike",
+    "kind": "text",
+    "parent_id": "c-s3",
+    "position": 99,
+    "topic": "Topic room: Aide, Coordinator, Coder One and Checker working the M6 spike",
+    "agent_ids": [
+     "a-coordinator",
+     "a-coder-1",
+     "a-checker",
+     "a-aide"
+    ]
+   },
+   {
+    "id": "c-rt",
+    "guild_id": "g-home",
+    "name": "Home",
+    "kind": "category",
+    "parent_id": null,
+    "position": 0
+   },
+   {
+    "id": "c-ru",
+    "guild_id": "g-home",
+    "name": "family",
+    "kind": "text",
+    "parent_id": "c-rt",
+    "position": 1,
+    "topic": "Everyone in the house",
+    "agent_ids": [
+     "a-aide"
+    ]
+   },
+   {
+    "id": "c-rv",
+    "guild_id": "g-home",
+    "name": "meals-and-chores",
+    "kind": "text",
+    "parent_id": "c-rt",
+    "position": 2,
+    "topic": "Who is doing what this week",
+    "agent_ids": [
+     "a-coordinator"
+    ]
+   },
+   {
+    "id": "c-rw",
+    "guild_id": "g-home",
+    "name": "Kids",
+    "kind": "category",
+    "parent_id": null,
+    "position": 3
+   },
+   {
+    "id": "c-rx",
+    "guild_id": "g-home",
+    "name": "homework",
+    "kind": "text",
+    "parent_id": "c-rw",
+    "position": 4,
+    "topic": "Homework help with an agent; parents can see everything here",
+    "agent_ids": [
+     "a-homework"
+    ]
+   },
+   {
+    "id": "c-ry",
+    "guild_id": "g-home",
+    "name": "Agents",
+    "kind": "category",
+    "parent_id": null,
+    "position": 5
+   },
+   {
+    "id": "c-rz",
+    "guild_id": "g-home",
+    "name": "agent-lab",
+    "kind": "text",
+    "parent_id": "c-ry",
+    "position": 6,
+    "topic": "Try new agents before they join the family rooms"
+   },
+   {
+    "id": "c-s0",
+    "guild_id": "g-skein",
+    "name": "Company",
+    "kind": "category",
+    "parent_id": null,
+    "position": 0
+   },
+   {
+    "id": "c-s1",
+    "guild_id": "g-skein",
+    "name": "announcements",
+    "kind": "text",
+    "parent_id": "c-s0",
+    "position": 1,
+    "topic": "From leadership"
+   },
+   {
+    "id": "c-s2",
+    "guild_id": "g-skein",
+    "name": "general",
+    "kind": "text",
+    "parent_id": "c-s0",
+    "position": 2,
+    "topic": "Day-to-day",
+    "agent_ids": [
+     "a-aide"
+    ]
+   },
+   {
+    "id": "c-s3",
+    "guild_id": "g-skein",
+    "name": "Delivery",
+    "kind": "category",
+    "parent_id": null,
+    "position": 3
+   },
+   {
+    "id": "c-s4",
+    "guild_id": "g-skein",
+    "name": "standup",
+    "kind": "text",
+    "parent_id": "c-s3",
+    "position": 4,
+    "topic": "Daily agent and human standup",
+    "agent_ids": [
+     "a-coordinator",
+     "a-coder-1",
+     "a-checker",
+     "a-coder-2",
+     "a-aide"
+    ]
+   },
+   {
+    "id": "c-s5",
+    "guild_id": "g-skein",
+    "name": "code-review",
+    "kind": "text",
+    "parent_id": "c-s3",
+    "position": 5,
+    "topic": "Review queue",
+    "agent_ids": [
+     "a-aide"
+    ]
+   },
+   {
+    "id": "c-s6",
+    "guild_id": "g-skein",
+    "name": "People",
+    "kind": "category",
+    "parent_id": null,
+    "position": 6
+   },
+   {
+    "id": "c-s7",
+    "guild_id": "g-skein",
+    "name": "hr-desk",
+    "kind": "text",
+    "parent_id": "c-s6",
+    "position": 7,
+    "topic": "HR questions"
+   },
+   {
+    "id": "c-s8",
+    "guild_id": "g-community",
+    "name": "Community",
+    "kind": "category",
+    "parent_id": null,
+    "position": 0
+   },
+   {
+    "id": "c-s9",
+    "guild_id": "g-community",
+    "name": "notices",
+    "kind": "text",
+    "parent_id": "c-s8",
+    "position": 1,
+    "topic": "Schedules and notices"
+   },
+   {
+    "id": "c-sa",
+    "guild_id": "g-community",
+    "name": "prayer-and-care",
+    "kind": "text",
+    "parent_id": "c-s8",
+    "position": 2,
+    "topic": "Requests for care and visits"
+   },
+   {
+    "id": "c-sb",
+    "guild_id": "g-community",
+    "name": "Serve",
+    "kind": "category",
+    "parent_id": null,
+    "position": 3
+   },
+   {
+    "id": "c-sc",
+    "guild_id": "g-community",
+    "name": "volunteers",
+    "kind": "text",
+    "parent_id": "c-sb",
+    "position": 4,
+    "topic": "Sign-ups and rotas",
+    "agent_ids": [
+     "a-coordinator"
+    ]
+   },
+   {
+    "id": "c-sd",
+    "guild_id": "g-community",
+    "name": "Youth",
+    "kind": "category",
+    "parent_id": null,
+    "position": 5
+   },
+   {
+    "id": "c-se",
+    "guild_id": "g-community",
+    "name": "youth-group",
+    "kind": "text",
+    "parent_id": "c-sd",
+    "position": 6,
+    "topic": "Supervised youth space"
+   }
+  ],
+  "roles": [
+   {
+    "id": "g-community",
+    "guild_id": "g-community",
+    "name": "@everyone",
+    "color": null,
+    "position": 0,
+    "permissions": 5,
+    "hoist": false,
+    "scope": "any"
+   },
+   {
+    "id": "g-community-r-coordinator",
+    "guild_id": "g-community",
+    "name": "Volunteer Coordinator",
+    "color": "#3498db",
+    "position": 4,
+    "permissions": 25615,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-community-r-elder",
+    "guild_id": "g-community",
+    "name": "Elder",
+    "color": "#e67e22",
+    "position": 5,
+    "permissions": 25327,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-community-r-leader",
+    "guild_id": "g-community",
+    "name": "Leader",
+    "color": "#f1c40f",
+    "position": 6,
+    "permissions": 589823,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-community-r-member",
+    "guild_id": "g-community",
+    "name": "Member",
+    "color": "#2ecc71",
+    "position": 3,
+    "permissions": 15,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-community-r-ministry",
+    "guild_id": "g-community",
+    "name": "Ministry Agent",
+    "color": "#2dd4bf",
+    "position": 1,
+    "permissions": 81935,
+    "hoist": false,
+    "scope": "agent"
+   },
+   {
+    "id": "g-community-r-youth",
+    "guild_id": "g-community",
+    "name": "Youth",
+    "color": "#1abc9c",
+    "position": 2,
+    "permissions": 15,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-home",
+    "guild_id": "g-home",
+    "name": "@everyone",
+    "color": null,
+    "position": 0,
+    "permissions": 5,
+    "hoist": false,
+    "scope": "any"
+   },
+   {
+    "id": "g-home-r-adult",
+    "guild_id": "g-home",
+    "name": "Adult",
+    "color": "#3498db",
+    "position": 4,
+    "permissions": 221199,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-home-r-child",
+    "guild_id": "g-home",
+    "name": "Child",
+    "color": "#1abc9c",
+    "position": 2,
+    "permissions": 8207,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-home-r-head",
+    "guild_id": "g-home",
+    "name": "Head of Household",
+    "color": "#f1c40f",
+    "position": 6,
+    "permissions": 1048575,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-home-r-helper",
+    "guild_id": "g-home",
+    "name": "Household Agent",
+    "color": "#2dd4bf",
+    "position": 1,
+    "permissions": 213007,
+    "hoist": false,
+    "scope": "agent"
+   },
+   {
+    "id": "g-home-r-parent",
+    "guild_id": "g-home",
+    "name": "Parent",
+    "color": "#e67e22",
+    "position": 5,
+    "permissions": 783087,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-home-r-teen",
+    "guild_id": "g-home",
+    "name": "Teen",
+    "color": "#9b59b6",
+    "position": 3,
+    "permissions": 8207,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-skein",
+    "guild_id": "g-skein",
+    "name": "@everyone",
+    "color": null,
+    "position": 0,
+    "permissions": 5,
+    "hoist": false,
+    "scope": "any"
+   },
+   {
+    "id": "g-skein-r-contractor",
+    "guild_id": "g-skein",
+    "name": "Contractor",
+    "color": "#95a5a6",
+    "position": 2,
+    "permissions": 15,
+    "hoist": false,
+    "scope": "human"
+   },
+   {
+    "id": "g-skein-r-exec",
+    "guild_id": "g-skein",
+    "name": "Owner / Executive",
+    "color": "#e74c3c",
+    "position": 6,
+    "permissions": 524287,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-skein-r-hr",
+    "guild_id": "g-skein",
+    "name": "HR",
+    "color": "#9b59b6",
+    "position": 3,
+    "permissions": 3599,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-skein-r-manager",
+    "guild_id": "g-skein",
+    "name": "Manager",
+    "color": "#e67e22",
+    "position": 5,
+    "permissions": 258255,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-skein-r-staff",
+    "guild_id": "g-skein",
+    "name": "Staff",
+    "color": "#3498db",
+    "position": 4,
+    "permissions": 221199,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-skein-r-worker",
+    "guild_id": "g-skein",
+    "name": "Agent Worker",
+    "color": "#2dd4bf",
+    "position": 1,
+    "permissions": 213007,
+    "hoist": false,
+    "scope": "agent"
+   }
+  ],
+  "members": [
+   {
+    "guild_id": "g-community",
+    "user_id": "a-coordinator",
+    "roles": [
+     "g-community-r-ministry"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-community",
+    "user_id": "u-madam",
+    "roles": [
+     "g-community-r-elder"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-community",
+    "user_id": "u-owner",
+    "roles": [
+     "g-community-r-leader"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-community",
+    "user_id": "u-ym",
+    "roles": [
+     "g-community-r-youth"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "a-aide",
+    "roles": [
+     "g-home-r-helper"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "a-coordinator",
+    "roles": [
+     "g-home-r-helper"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "a-homework",
+    "roles": [
+     "g-home-r-helper"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "u-madam",
+    "roles": [
+     "g-home-r-parent"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "u-miss",
+    "roles": [
+     "g-home-r-child"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "u-owner",
+    "roles": [
+     "g-home-r-head"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "u-ym",
+    "roles": [
+     "g-home-r-teen"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-skein",
+    "user_id": "a-aide",
+    "roles": [
+     "g-skein-r-worker"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-skein",
+    "user_id": "a-checker",
+    "roles": [
+     "g-skein-r-worker"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-skein",
+    "user_id": "a-coder-1",
+    "roles": [
+     "g-skein-r-worker"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-skein",
+    "user_id": "a-coder-2",
+    "roles": [
+     "g-skein-r-worker"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-skein",
+    "user_id": "a-coder-3",
+    "roles": [
+     "g-skein-r-worker"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-skein",
+    "user_id": "a-coordinator",
+    "roles": [
+     "g-skein-r-worker"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-skein",
+    "user_id": "u-madam",
+    "roles": [
+     "g-skein-r-hr"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-skein",
+    "user_id": "u-owner",
+    "roles": [
+     "g-skein-r-exec"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   }
+  ],
+  "layout": [
+   {
+    "kind": "guild",
+    "id": "g-home"
+   },
+   {
+    "kind": "folder",
+    "id": "f-projects",
+    "name": "Projects",
+    "color": "#6d5dfc",
+    "guilds": [
+     "g-skein",
+     "g-community"
+    ]
+   }
+  ],
+  "approvals": [
+   {
+    "id": "ap-1",
+    "guild_id": "g-home",
+    "channel_id": "c-rx",
+    "requester_id": "a-homework",
+    "approver_id": "u-madam",
+    "summary": "Web Access for one search: \"volcano pictures for a school report\"",
+    "reason": "Homework Helper acts for Miss (a minor), so only their guardian may approve",
+    "status": "pending",
+    "created_at": "2027-01-15T07:52:00.000Z"
+   }
+  ],
+  "jobs": [
+   {
+    "id": "HW-1",
+    "title": "volcano pictures for a school report",
+    "project": "Homework",
+    "status": "awaiting_approval",
+    "worker_id": "a-homework",
+    "requested_by": "u-miss",
+    "phase": "awaiting approval",
+    "progress": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "created_at": "2027-01-15T07:52:00.000Z",
+    "updated_at": "2027-01-15T07:52:00.000Z",
+    "note": "Waiting for Madam: Homework Helper acts for Miss (a minor), so only their guardian may approve",
+    "kind": "mention",
+    "guild_id": "g-home",
+    "channel_id": "c-rx",
+    "agent_id": "a-homework",
+    "prompt": "Can you find volcano pictures for my school report?",
+    "plan": [
+     {
+      "name": "search_web",
+      "args": "\"volcano pictures for kids\" safe=strict",
+      "need": 196608
+     }
+    ],
+    "need": 196608,
+    "approval_id": "ap-1",
+    "history": [
+     {
+      "status": "awaiting_approval",
+      "at": "2027-01-15T07:52:00.000Z",
+      "note": "held for Madam"
+     }
+    ]
+   },
+   {
+    "id": "SW-208",
+    "title": "Bundle-size budget check in CI",
+    "project": "M6 GUI",
+    "status": "failed",
+    "worker_id": "a-coder-3",
+    "requested_by": "a-coordinator",
+    "phase": "context check",
+    "progress": 0.2,
+    "tokens_in": 30000,
+    "tokens_out": 0,
+    "created_at": "2027-01-15T03:00:00.000Z",
+    "updated_at": "2027-01-15T03:20:00.000Z",
+    "note": "Refused before start: prompt 26.1k + reservation 8.2k > 32.8k window. Re-sliced as SW-218.",
+    "guild_id": "g-skein"
+   },
+   {
+    "id": "SW-209",
+    "title": "Prune Parley: studio, voice, admin, discovery, cosmetics",
+    "project": "M6 GUI",
+    "status": "done",
+    "worker_id": "a-coder-1",
+    "requested_by": "a-aide",
+    "phase": "merged",
+    "progress": 1,
+    "tokens_in": 120400,
+    "tokens_out": 31000,
+    "created_at": "2027-01-15T01:20:00.000Z",
+    "updated_at": "2027-01-15T04:00:00.000Z",
+    "guild_id": "g-skein"
+   },
+   {
+    "id": "SW-210",
+    "title": "Remove Google Fonts and link auto-embeds",
+    "project": "M6 GUI",
+    "status": "done",
+    "worker_id": "a-coder-2",
+    "requested_by": "a-aide",
+    "phase": "merged",
+    "progress": 1,
+    "tokens_in": 18900,
+    "tokens_out": 3200,
+    "created_at": "2027-01-15T01:40:00.000Z",
+    "updated_at": "2027-01-15T03:40:00.000Z",
+    "guild_id": "g-skein"
+   },
+   {
+    "id": "SW-211",
+    "title": "Gateway: reject ?token= auth, cookie session only",
+    "project": "M6 GUI",
+    "status": "review",
+    "worker_id": "a-checker",
+    "requested_by": "a-aide",
+    "phase": "review",
+    "progress": 0.9,
+    "tokens_in": 15600,
+    "tokens_out": 2100,
+    "created_at": "2027-01-15T05:00:00.000Z",
+    "updated_at": "2027-01-15T07:54:00.000Z",
+    "note": "Re-review after one finding",
+    "guild_id": "g-skein"
+   },
+   {
+    "id": "SW-214",
+    "title": "Go shim: READY payload with users.account_type",
+    "project": "M6 GUI",
+    "status": "active",
+    "worker_id": "a-coder-1",
+    "requested_by": "a-coordinator",
+    "phase": "implement",
+    "progress": 0.6,
+    "tokens_in": 48200,
+    "tokens_out": 9800,
+    "created_at": "2027-01-15T06:25:00.000Z",
+    "updated_at": "2027-01-15T07:58:00.000Z",
+    "guild_id": "g-skein"
+   },
+   {
+    "id": "SW-215",
+    "title": "Contract tests: mock server \u2194 Go shim for /api/channels/*",
+    "project": "M6 GUI",
+    "status": "active",
+    "worker_id": "a-coder-3",
+    "requested_by": "a-coordinator",
+    "phase": "tests",
+    "progress": 0.35,
+    "tokens_in": 22100,
+    "tokens_out": 4400,
+    "created_at": "2027-01-15T06:50:00.000Z",
+    "updated_at": "2027-01-15T07:56:00.000Z",
+    "guild_id": "g-skein"
+   },
+   {
+    "id": "SW-216",
+    "title": "Roles: template apply endpoint (family / corporate / religious)",
+    "project": "M6 GUI",
+    "status": "queued",
+    "worker_id": null,
+    "requested_by": "u-owner",
+    "phase": "waiting for a free coder",
+    "progress": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "created_at": "2027-01-15T07:20:00.000Z",
+    "updated_at": "2027-01-15T07:20:00.000Z",
+    "guild_id": "g-skein"
+   },
+   {
+    "id": "SW-217",
+    "title": "Strict CSP + security headers from the Go server",
+    "project": "M6 GUI",
+    "status": "queued",
+    "worker_id": "a-coder-2",
+    "requested_by": "a-aide",
+    "phase": "next up",
+    "progress": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "created_at": "2027-01-15T07:25:00.000Z",
+    "updated_at": "2027-01-15T07:25:00.000Z",
+    "guild_id": "g-skein"
+   }
+  ]
+ },
+ "u-miss": {
+  "user_id": "u-miss",
+  "users": [
+   {
+    "id": "a-aide",
+    "username": "aide",
+    "display_name": "Aide",
+    "account_type": "agent",
+    "avatar_color": "#475569",
+    "status": "online",
+    "activity": "Reviewing SW-211",
+    "owner_id": "u-owner",
+    "agent": {
+     "title": "Butler \u00b7 senior reviewer",
+     "model": "Cloud assistant",
+     "host": "Cloud",
+     "context_window": 200000,
+     "output_reservation": 16000,
+     "context_used": 61400,
+     "tools": [
+      "read_file",
+      "review_diff",
+      "web_fetch",
+      "queue_job"
+     ],
+     "current_job_id": "SW-211"
+    }
+   },
+   {
+    "id": "a-coordinator",
+    "username": "coordinator",
+    "display_name": "Coordinator",
+    "account_type": "agent",
+    "avatar_color": "#7c3aed",
+    "status": "online",
+    "activity": "Coordinating the queue",
+    "owner_id": "u-owner",
+    "agent": {
+     "title": "Local coordinator",
+     "model": "Qwen4 via Hermes",
+     "host": "Tower GPU \u00b7 slot 2",
+     "context_window": 32768,
+     "output_reservation": 4096,
+     "context_used": 18200,
+     "tools": [
+      "queue_job",
+      "assign_worker",
+      "digest"
+     ]
+    }
+   },
+   {
+    "id": "a-homework",
+    "username": "homework-helper",
+    "display_name": "Homework Helper",
+    "account_type": "agent",
+    "avatar_color": "#22c55e",
+    "status": "online",
+    "activity": "Waiting on a guardian",
+    "owner_id": "u-miss",
+    "agent": {
+     "title": "Homework helper",
+     "model": "Small local model",
+     "host": "Second tower GPU",
+     "context_window": 8192,
+     "output_reservation": 1024,
+     "context_used": 1480,
+     "tools": [
+      "search_web (gated)",
+      "explain"
+     ]
+    }
+   },
+   {
+    "id": "u-madam",
+    "username": "madam",
+    "display_name": "Madam",
+    "account_type": "human",
+    "avatar_color": "#e91e63",
+    "status": "online"
+   },
+   {
+    "id": "u-miss",
+    "username": "miss",
+    "display_name": "Miss",
+    "account_type": "human",
+    "avatar_color": "#1abc9c",
+    "status": "online",
+    "guardian_id": "u-madam",
+    "is_minor": true
+   },
+   {
+    "id": "u-owner",
+    "username": "owner",
+    "display_name": "Owner",
+    "account_type": "human",
+    "avatar_color": "#6d5dfc",
+    "status": "online",
+    "activity": "Reviewing the M6 spike"
+   },
+   {
+    "id": "u-ym",
+    "username": "young-master",
+    "display_name": "Young Master",
+    "account_type": "human",
+    "avatar_color": "#3498db",
+    "status": "idle",
+    "guardian_id": "u-owner",
+    "is_minor": true
+   }
+  ],
+  "guilds": [
+   {
+    "id": "g-home",
+    "name": "Household",
+    "icon_color": "#e67e22",
+    "owner_id": "u-owner",
+    "template": "family"
+   }
+  ],
+  "channels": [
+   {
+    "id": "c-rt",
+    "guild_id": "g-home",
+    "name": "Home",
+    "kind": "category",
+    "parent_id": null,
+    "position": 0
+   },
+   {
+    "id": "c-ru",
+    "guild_id": "g-home",
+    "name": "family",
+    "kind": "text",
+    "parent_id": "c-rt",
+    "position": 1,
+    "topic": "Everyone in the house",
+    "agent_ids": [
+     "a-aide"
+    ]
+   },
+   {
+    "id": "c-rv",
+    "guild_id": "g-home",
+    "name": "meals-and-chores",
+    "kind": "text",
+    "parent_id": "c-rt",
+    "position": 2,
+    "topic": "Who is doing what this week",
+    "agent_ids": [
+     "a-coordinator"
+    ]
+   },
+   {
+    "id": "c-rw",
+    "guild_id": "g-home",
+    "name": "Kids",
+    "kind": "category",
+    "parent_id": null,
+    "position": 3
+   },
+   {
+    "id": "c-rx",
+    "guild_id": "g-home",
+    "name": "homework",
+    "kind": "text",
+    "parent_id": "c-rw",
+    "position": 4,
+    "topic": "Homework help with an agent; parents can see everything here",
+    "agent_ids": [
+     "a-homework"
+    ]
+   },
+   {
+    "id": "c-ry",
+    "guild_id": "g-home",
+    "name": "Agents",
+    "kind": "category",
+    "parent_id": null,
+    "position": 5
+   },
+   {
+    "id": "c-rz",
+    "guild_id": "g-home",
+    "name": "agent-lab",
+    "kind": "text",
+    "parent_id": "c-ry",
+    "position": 6,
+    "topic": "Try new agents before they join the family rooms"
+   }
+  ],
+  "roles": [
+   {
+    "id": "g-home",
+    "guild_id": "g-home",
+    "name": "@everyone",
+    "color": null,
+    "position": 0,
+    "permissions": 5,
+    "hoist": false,
+    "scope": "any"
+   },
+   {
+    "id": "g-home-r-adult",
+    "guild_id": "g-home",
+    "name": "Adult",
+    "color": "#3498db",
+    "position": 4,
+    "permissions": 221199,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-home-r-child",
+    "guild_id": "g-home",
+    "name": "Child",
+    "color": "#1abc9c",
+    "position": 2,
+    "permissions": 8207,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-home-r-head",
+    "guild_id": "g-home",
+    "name": "Head of Household",
+    "color": "#f1c40f",
+    "position": 6,
+    "permissions": 1048575,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-home-r-helper",
+    "guild_id": "g-home",
+    "name": "Household Agent",
+    "color": "#2dd4bf",
+    "position": 1,
+    "permissions": 213007,
+    "hoist": false,
+    "scope": "agent"
+   },
+   {
+    "id": "g-home-r-parent",
+    "guild_id": "g-home",
+    "name": "Parent",
+    "color": "#e67e22",
+    "position": 5,
+    "permissions": 783087,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-home-r-teen",
+    "guild_id": "g-home",
+    "name": "Teen",
+    "color": "#9b59b6",
+    "position": 3,
+    "permissions": 8207,
+    "hoist": true,
+    "scope": "human"
+   }
+  ],
+  "members": [
+   {
+    "guild_id": "g-home",
+    "user_id": "a-aide",
+    "roles": [
+     "g-home-r-helper"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "a-coordinator",
+    "roles": [
+     "g-home-r-helper"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "a-homework",
+    "roles": [
+     "g-home-r-helper"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "u-madam",
+    "roles": [
+     "g-home-r-parent"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "u-miss",
+    "roles": [
+     "g-home-r-child"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "u-owner",
+    "roles": [
+     "g-home-r-head"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "u-ym",
+    "roles": [
+     "g-home-r-teen"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   }
+  ],
+  "layout": [
+   {
+    "kind": "guild",
+    "id": "g-home"
+   }
+  ],
+  "approvals": [
+   {
+    "id": "ap-1",
+    "guild_id": "g-home",
+    "channel_id": "c-rx",
+    "requester_id": "a-homework",
+    "approver_id": "u-madam",
+    "summary": "Web Access for one search: \"volcano pictures for a school report\"",
+    "reason": "Homework Helper acts for Miss (a minor), so only their guardian may approve",
+    "status": "pending",
+    "created_at": "2027-01-15T07:52:00.000Z"
+   }
+  ],
+  "jobs": [
+   {
+    "id": "HW-1",
+    "title": "volcano pictures for a school report",
+    "project": "Homework",
+    "status": "awaiting_approval",
+    "worker_id": "a-homework",
+    "requested_by": "u-miss",
+    "phase": "awaiting approval",
+    "progress": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "created_at": "2027-01-15T07:52:00.000Z",
+    "updated_at": "2027-01-15T07:52:00.000Z",
+    "note": "Waiting for Madam: Homework Helper acts for Miss (a minor), so only their guardian may approve",
+    "kind": "mention",
+    "guild_id": "g-home",
+    "channel_id": "c-rx",
+    "agent_id": "a-homework",
+    "prompt": "Can you find volcano pictures for my school report?",
+    "plan": [
+     {
+      "name": "search_web",
+      "args": "\"volcano pictures for kids\" safe=strict",
+      "need": 196608
+     }
+    ],
+    "need": 196608,
+    "approval_id": "ap-1",
+    "history": [
+     {
+      "status": "awaiting_approval",
+      "at": "2027-01-15T07:52:00.000Z",
+      "note": "held for Madam"
+     }
+    ]
+   }
+  ]
+ },
+ "u-owner": {
+  "user_id": "u-owner",
+  "users": [
+   {
+    "id": "a-aide",
+    "username": "aide",
+    "display_name": "Aide",
+    "account_type": "agent",
+    "avatar_color": "#475569",
+    "status": "online",
+    "activity": "Reviewing SW-211",
+    "owner_id": "u-owner",
+    "agent": {
+     "title": "Butler \u00b7 senior reviewer",
+     "model": "Cloud assistant",
+     "host": "Cloud",
+     "context_window": 200000,
+     "output_reservation": 16000,
+     "context_used": 61400,
+     "tools": [
+      "read_file",
+      "review_diff",
+      "web_fetch",
+      "queue_job"
+     ],
+     "current_job_id": "SW-211"
+    }
+   },
+   {
+    "id": "a-checker",
+    "username": "checker",
+    "display_name": "Checker",
+    "account_type": "agent",
+    "avatar_color": "#84cc16",
+    "status": "online",
+    "activity": "Checking SW-211",
+    "owner_id": "u-owner",
+    "agent": {
+     "title": "Code checker",
+     "model": "Checker checker",
+     "host": "Tower CPU",
+     "context_window": 16384,
+     "output_reservation": 2048,
+     "context_used": 7300,
+     "tools": [
+      "lint",
+      "review_diff"
+     ],
+     "current_job_id": "SW-211"
+    }
+   },
+   {
+    "id": "a-coder-1",
+    "username": "coder-1",
+    "display_name": "Coder One",
+    "account_type": "agent",
+    "avatar_color": "#0ea5e9",
+    "status": "busy",
+    "activity": "SW-214 \u00b7 implement",
+    "owner_id": "u-owner",
+    "agent": {
+     "title": "Senior coder",
+     "model": "Qwen4 coder",
+     "host": "Tower GPU \u00b7 slot 1",
+     "context_window": 32768,
+     "output_reservation": 8192,
+     "context_used": 21500,
+     "tools": [
+      "read_file",
+      "write_file",
+      "run_tests"
+     ],
+     "current_job_id": "SW-214"
+    }
+   },
+   {
+    "id": "a-coder-2",
+    "username": "coder-2",
+    "display_name": "Coder Two",
+    "account_type": "agent",
+    "avatar_color": "#f97316",
+    "status": "idle",
+    "activity": "Next: SW-217",
+    "owner_id": "u-owner",
+    "agent": {
+     "title": "Overflow coder",
+     "model": "Qwen4 coder",
+     "host": "Laptop GPU",
+     "context_window": 16384,
+     "output_reservation": 4096,
+     "context_used": 9100,
+     "tools": [
+      "read_file",
+      "write_file",
+      "run_tests"
+     ]
+    }
+   },
+   {
+    "id": "a-coder-3",
+    "username": "coder-3",
+    "display_name": "Coder Three",
+    "account_type": "agent",
+    "avatar_color": "#14b8a6",
+    "status": "busy",
+    "activity": "SW-215 \u00b7 tests",
+    "owner_id": "u-owner",
+    "agent": {
+     "title": "Coder",
+     "model": "Qwen4 coder",
+     "host": "Second tower GPU",
+     "context_window": 32768,
+     "output_reservation": 8192,
+     "context_used": 12050,
+     "tools": [
+      "read_file",
+      "write_file",
+      "run_tests"
+     ],
+     "current_job_id": "SW-215"
+    }
+   },
+   {
+    "id": "a-coordinator",
+    "username": "coordinator",
+    "display_name": "Coordinator",
+    "account_type": "agent",
+    "avatar_color": "#7c3aed",
+    "status": "online",
+    "activity": "Coordinating the queue",
+    "owner_id": "u-owner",
+    "agent": {
+     "title": "Local coordinator",
+     "model": "Qwen4 via Hermes",
+     "host": "Tower GPU \u00b7 slot 2",
+     "context_window": 32768,
+     "output_reservation": 4096,
+     "context_used": 18200,
+     "tools": [
+      "queue_job",
+      "assign_worker",
+      "digest"
+     ]
+    }
+   },
+   {
+    "id": "a-homework",
+    "username": "homework-helper",
+    "display_name": "Homework Helper",
+    "account_type": "agent",
+    "avatar_color": "#22c55e",
+    "status": "online",
+    "activity": "Waiting on a guardian",
+    "owner_id": "u-miss",
+    "agent": {
+     "title": "Homework helper",
+     "model": "Small local model",
+     "host": "Second tower GPU",
+     "context_window": 8192,
+     "output_reservation": 1024,
+     "context_used": 1480,
+     "tools": [
+      "search_web (gated)",
+      "explain"
+     ]
+    }
+   },
+   {
+    "id": "u-madam",
+    "username": "madam",
+    "display_name": "Madam",
+    "account_type": "human",
+    "avatar_color": "#e91e63",
+    "status": "online"
+   },
+   {
+    "id": "u-miss",
+    "username": "miss",
+    "display_name": "Miss",
+    "account_type": "human",
+    "avatar_color": "#1abc9c",
+    "status": "online",
+    "guardian_id": "u-madam",
+    "is_minor": true
+   },
+   {
+    "id": "u-owner",
+    "username": "owner",
+    "display_name": "Owner",
+    "account_type": "human",
+    "avatar_color": "#6d5dfc",
+    "status": "online",
+    "activity": "Reviewing the M6 spike"
+   },
+   {
+    "id": "u-ym",
+    "username": "young-master",
+    "display_name": "Young Master",
+    "account_type": "human",
+    "avatar_color": "#3498db",
+    "status": "idle",
+    "guardian_id": "u-owner",
+    "is_minor": true
+   }
+  ],
+  "guilds": [
+   {
+    "id": "g-community",
+    "name": "Community",
+    "icon_color": "#2ecc71",
+    "owner_id": "u-owner",
+    "template": "religious"
+   },
+   {
+    "id": "g-home",
+    "name": "Household",
+    "icon_color": "#e67e22",
+    "owner_id": "u-owner",
+    "template": "family"
+   },
+   {
+    "id": "g-skein",
+    "name": "SkeinWorks",
+    "icon_color": "#6d5dfc",
+    "owner_id": "u-owner",
+    "template": "corporate"
+   }
+  ],
+  "channels": [
+   {
+    "id": "c-m6-spike",
+    "guild_id": "g-skein",
+    "name": "m6-gui-spike",
+    "kind": "text",
+    "parent_id": "c-s3",
+    "position": 99,
+    "topic": "Topic room: Aide, Coordinator, Coder One and Checker working the M6 spike",
+    "agent_ids": [
+     "a-coordinator",
+     "a-coder-1",
+     "a-checker",
+     "a-aide"
+    ]
+   },
+   {
+    "id": "c-rt",
+    "guild_id": "g-home",
+    "name": "Home",
+    "kind": "category",
+    "parent_id": null,
+    "position": 0
+   },
+   {
+    "id": "c-ru",
+    "guild_id": "g-home",
+    "name": "family",
+    "kind": "text",
+    "parent_id": "c-rt",
+    "position": 1,
+    "topic": "Everyone in the house",
+    "agent_ids": [
+     "a-aide"
+    ]
+   },
+   {
+    "id": "c-rv",
+    "guild_id": "g-home",
+    "name": "meals-and-chores",
+    "kind": "text",
+    "parent_id": "c-rt",
+    "position": 2,
+    "topic": "Who is doing what this week",
+    "agent_ids": [
+     "a-coordinator"
+    ]
+   },
+   {
+    "id": "c-rw",
+    "guild_id": "g-home",
+    "name": "Kids",
+    "kind": "category",
+    "parent_id": null,
+    "position": 3
+   },
+   {
+    "id": "c-rx",
+    "guild_id": "g-home",
+    "name": "homework",
+    "kind": "text",
+    "parent_id": "c-rw",
+    "position": 4,
+    "topic": "Homework help with an agent; parents can see everything here",
+    "agent_ids": [
+     "a-homework"
+    ]
+   },
+   {
+    "id": "c-ry",
+    "guild_id": "g-home",
+    "name": "Agents",
+    "kind": "category",
+    "parent_id": null,
+    "position": 5
+   },
+   {
+    "id": "c-rz",
+    "guild_id": "g-home",
+    "name": "agent-lab",
+    "kind": "text",
+    "parent_id": "c-ry",
+    "position": 6,
+    "topic": "Try new agents before they join the family rooms"
+   },
+   {
+    "id": "c-s0",
+    "guild_id": "g-skein",
+    "name": "Company",
+    "kind": "category",
+    "parent_id": null,
+    "position": 0
+   },
+   {
+    "id": "c-s1",
+    "guild_id": "g-skein",
+    "name": "announcements",
+    "kind": "text",
+    "parent_id": "c-s0",
+    "position": 1,
+    "topic": "From leadership"
+   },
+   {
+    "id": "c-s2",
+    "guild_id": "g-skein",
+    "name": "general",
+    "kind": "text",
+    "parent_id": "c-s0",
+    "position": 2,
+    "topic": "Day-to-day",
+    "agent_ids": [
+     "a-aide"
+    ]
+   },
+   {
+    "id": "c-s3",
+    "guild_id": "g-skein",
+    "name": "Delivery",
+    "kind": "category",
+    "parent_id": null,
+    "position": 3
+   },
+   {
+    "id": "c-s4",
+    "guild_id": "g-skein",
+    "name": "standup",
+    "kind": "text",
+    "parent_id": "c-s3",
+    "position": 4,
+    "topic": "Daily agent and human standup",
+    "agent_ids": [
+     "a-coordinator",
+     "a-coder-1",
+     "a-checker",
+     "a-coder-2",
+     "a-aide"
+    ]
+   },
+   {
+    "id": "c-s5",
+    "guild_id": "g-skein",
+    "name": "code-review",
+    "kind": "text",
+    "parent_id": "c-s3",
+    "position": 5,
+    "topic": "Review queue",
+    "agent_ids": [
+     "a-aide"
+    ]
+   },
+   {
+    "id": "c-s6",
+    "guild_id": "g-skein",
+    "name": "People",
+    "kind": "category",
+    "parent_id": null,
+    "position": 6
+   },
+   {
+    "id": "c-s7",
+    "guild_id": "g-skein",
+    "name": "hr-desk",
+    "kind": "text",
+    "parent_id": "c-s6",
+    "position": 7,
+    "topic": "HR questions"
+   },
+   {
+    "id": "c-s8",
+    "guild_id": "g-community",
+    "name": "Community",
+    "kind": "category",
+    "parent_id": null,
+    "position": 0
+   },
+   {
+    "id": "c-s9",
+    "guild_id": "g-community",
+    "name": "notices",
+    "kind": "text",
+    "parent_id": "c-s8",
+    "position": 1,
+    "topic": "Schedules and notices"
+   },
+   {
+    "id": "c-sa",
+    "guild_id": "g-community",
+    "name": "prayer-and-care",
+    "kind": "text",
+    "parent_id": "c-s8",
+    "position": 2,
+    "topic": "Requests for care and visits"
+   },
+   {
+    "id": "c-sb",
+    "guild_id": "g-community",
+    "name": "Serve",
+    "kind": "category",
+    "parent_id": null,
+    "position": 3
+   },
+   {
+    "id": "c-sc",
+    "guild_id": "g-community",
+    "name": "volunteers",
+    "kind": "text",
+    "parent_id": "c-sb",
+    "position": 4,
+    "topic": "Sign-ups and rotas",
+    "agent_ids": [
+     "a-coordinator"
+    ]
+   },
+   {
+    "id": "c-sd",
+    "guild_id": "g-community",
+    "name": "Youth",
+    "kind": "category",
+    "parent_id": null,
+    "position": 5
+   },
+   {
+    "id": "c-se",
+    "guild_id": "g-community",
+    "name": "youth-group",
+    "kind": "text",
+    "parent_id": "c-sd",
+    "position": 6,
+    "topic": "Supervised youth space"
+   },
+   {
+    "id": "dm-a-aide",
+    "guild_id": null,
+    "name": "",
+    "kind": "dm",
+    "parent_id": null,
+    "position": 0,
+    "recipients": [
+     "u-owner",
+     "a-aide"
+    ]
+   },
+   {
+    "id": "dm-a-coder-1",
+    "guild_id": null,
+    "name": "",
+    "kind": "dm",
+    "parent_id": null,
+    "position": 0,
+    "recipients": [
+     "u-owner",
+     "a-coder-1"
+    ]
+   }
+  ],
+  "roles": [
+   {
+    "id": "g-community",
+    "guild_id": "g-community",
+    "name": "@everyone",
+    "color": null,
+    "position": 0,
+    "permissions": 5,
+    "hoist": false,
+    "scope": "any"
+   },
+   {
+    "id": "g-community-r-coordinator",
+    "guild_id": "g-community",
+    "name": "Volunteer Coordinator",
+    "color": "#3498db",
+    "position": 4,
+    "permissions": 25615,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-community-r-elder",
+    "guild_id": "g-community",
+    "name": "Elder",
+    "color": "#e67e22",
+    "position": 5,
+    "permissions": 25327,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-community-r-leader",
+    "guild_id": "g-community",
+    "name": "Leader",
+    "color": "#f1c40f",
+    "position": 6,
+    "permissions": 589823,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-community-r-member",
+    "guild_id": "g-community",
+    "name": "Member",
+    "color": "#2ecc71",
+    "position": 3,
+    "permissions": 15,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-community-r-ministry",
+    "guild_id": "g-community",
+    "name": "Ministry Agent",
+    "color": "#2dd4bf",
+    "position": 1,
+    "permissions": 81935,
+    "hoist": false,
+    "scope": "agent"
+   },
+   {
+    "id": "g-community-r-youth",
+    "guild_id": "g-community",
+    "name": "Youth",
+    "color": "#1abc9c",
+    "position": 2,
+    "permissions": 15,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-home",
+    "guild_id": "g-home",
+    "name": "@everyone",
+    "color": null,
+    "position": 0,
+    "permissions": 5,
+    "hoist": false,
+    "scope": "any"
+   },
+   {
+    "id": "g-home-r-adult",
+    "guild_id": "g-home",
+    "name": "Adult",
+    "color": "#3498db",
+    "position": 4,
+    "permissions": 221199,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-home-r-child",
+    "guild_id": "g-home",
+    "name": "Child",
+    "color": "#1abc9c",
+    "position": 2,
+    "permissions": 8207,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-home-r-head",
+    "guild_id": "g-home",
+    "name": "Head of Household",
+    "color": "#f1c40f",
+    "position": 6,
+    "permissions": 1048575,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-home-r-helper",
+    "guild_id": "g-home",
+    "name": "Household Agent",
+    "color": "#2dd4bf",
+    "position": 1,
+    "permissions": 213007,
+    "hoist": false,
+    "scope": "agent"
+   },
+   {
+    "id": "g-home-r-parent",
+    "guild_id": "g-home",
+    "name": "Parent",
+    "color": "#e67e22",
+    "position": 5,
+    "permissions": 783087,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-home-r-teen",
+    "guild_id": "g-home",
+    "name": "Teen",
+    "color": "#9b59b6",
+    "position": 3,
+    "permissions": 8207,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-skein",
+    "guild_id": "g-skein",
+    "name": "@everyone",
+    "color": null,
+    "position": 0,
+    "permissions": 5,
+    "hoist": false,
+    "scope": "any"
+   },
+   {
+    "id": "g-skein-r-contractor",
+    "guild_id": "g-skein",
+    "name": "Contractor",
+    "color": "#95a5a6",
+    "position": 2,
+    "permissions": 15,
+    "hoist": false,
+    "scope": "human"
+   },
+   {
+    "id": "g-skein-r-exec",
+    "guild_id": "g-skein",
+    "name": "Owner / Executive",
+    "color": "#e74c3c",
+    "position": 6,
+    "permissions": 524287,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-skein-r-hr",
+    "guild_id": "g-skein",
+    "name": "HR",
+    "color": "#9b59b6",
+    "position": 3,
+    "permissions": 3599,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-skein-r-manager",
+    "guild_id": "g-skein",
+    "name": "Manager",
+    "color": "#e67e22",
+    "position": 5,
+    "permissions": 258255,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-skein-r-staff",
+    "guild_id": "g-skein",
+    "name": "Staff",
+    "color": "#3498db",
+    "position": 4,
+    "permissions": 221199,
+    "hoist": true,
+    "scope": "human"
+   },
+   {
+    "id": "g-skein-r-worker",
+    "guild_id": "g-skein",
+    "name": "Agent Worker",
+    "color": "#2dd4bf",
+    "position": 1,
+    "permissions": 213007,
+    "hoist": false,
+    "scope": "agent"
+   }
+  ],
+  "members": [
+   {
+    "guild_id": "g-community",
+    "user_id": "a-coordinator",
+    "roles": [
+     "g-community-r-ministry"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-community",
+    "user_id": "u-madam",
+    "roles": [
+     "g-community-r-elder"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-community",
+    "user_id": "u-owner",
+    "roles": [
+     "g-community-r-leader"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-community",
+    "user_id": "u-ym",
+    "roles": [
+     "g-community-r-youth"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "a-aide",
+    "roles": [
+     "g-home-r-helper"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "a-coordinator",
+    "roles": [
+     "g-home-r-helper"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "a-homework",
+    "roles": [
+     "g-home-r-helper"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "u-madam",
+    "roles": [
+     "g-home-r-parent"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "u-miss",
+    "roles": [
+     "g-home-r-child"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "u-owner",
+    "roles": [
+     "g-home-r-head"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-home",
+    "user_id": "u-ym",
+    "roles": [
+     "g-home-r-teen"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-skein",
+    "user_id": "a-aide",
+    "roles": [
+     "g-skein-r-worker"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-skein",
+    "user_id": "a-checker",
+    "roles": [
+     "g-skein-r-worker"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-skein",
+    "user_id": "a-coder-1",
+    "roles": [
+     "g-skein-r-worker"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-skein",
+    "user_id": "a-coder-2",
+    "roles": [
+     "g-skein-r-worker"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-skein",
+    "user_id": "a-coder-3",
+    "roles": [
+     "g-skein-r-worker"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-skein",
+    "user_id": "a-coordinator",
+    "roles": [
+     "g-skein-r-worker"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-skein",
+    "user_id": "u-madam",
+    "roles": [
+     "g-skein-r-hr"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   },
+   {
+    "guild_id": "g-skein",
+    "user_id": "u-owner",
+    "roles": [
+     "g-skein-r-exec"
+    ],
+    "joined_at": "2027-01-08T09:20:00.000Z"
+   }
+  ],
+  "layout": [
+   {
+    "kind": "guild",
+    "id": "g-home"
+   },
+   {
+    "kind": "folder",
+    "id": "f-projects",
+    "name": "Projects",
+    "color": "#6d5dfc",
+    "guilds": [
+     "g-skein",
+     "g-community"
+    ]
+   }
+  ],
+  "approvals": [
+   {
+    "id": "ap-1",
+    "guild_id": "g-home",
+    "channel_id": "c-rx",
+    "requester_id": "a-homework",
+    "approver_id": "u-madam",
+    "summary": "Web Access for one search: \"volcano pictures for a school report\"",
+    "reason": "Homework Helper acts for Miss (a minor), so only their guardian may approve",
+    "status": "pending",
+    "created_at": "2027-01-15T07:52:00.000Z"
+   }
+  ],
+  "jobs": [
+   {
+    "id": "HW-1",
+    "title": "volcano pictures for a school report",
+    "project": "Homework",
+    "status": "awaiting_approval",
+    "worker_id": "a-homework",
+    "requested_by": "u-miss",
+    "phase": "awaiting approval",
+    "progress": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "created_at": "2027-01-15T07:52:00.000Z",
+    "updated_at": "2027-01-15T07:52:00.000Z",
+    "note": "Waiting for Madam: Homework Helper acts for Miss (a minor), so only their guardian may approve",
+    "kind": "mention",
+    "guild_id": "g-home",
+    "channel_id": "c-rx",
+    "agent_id": "a-homework",
+    "prompt": "Can you find volcano pictures for my school report?",
+    "plan": [
+     {
+      "name": "search_web",
+      "args": "\"volcano pictures for kids\" safe=strict",
+      "need": 196608
+     }
+    ],
+    "need": 196608,
+    "approval_id": "ap-1",
+    "history": [
+     {
+      "status": "awaiting_approval",
+      "at": "2027-01-15T07:52:00.000Z",
+      "note": "held for Madam"
+     }
+    ]
+   },
+   {
+    "id": "SW-208",
+    "title": "Bundle-size budget check in CI",
+    "project": "M6 GUI",
+    "status": "failed",
+    "worker_id": "a-coder-3",
+    "requested_by": "a-coordinator",
+    "phase": "context check",
+    "progress": 0.2,
+    "tokens_in": 30000,
+    "tokens_out": 0,
+    "created_at": "2027-01-15T03:00:00.000Z",
+    "updated_at": "2027-01-15T03:20:00.000Z",
+    "note": "Refused before start: prompt 26.1k + reservation 8.2k > 32.8k window. Re-sliced as SW-218.",
+    "guild_id": "g-skein"
+   },
+   {
+    "id": "SW-209",
+    "title": "Prune Parley: studio, voice, admin, discovery, cosmetics",
+    "project": "M6 GUI",
+    "status": "done",
+    "worker_id": "a-coder-1",
+    "requested_by": "a-aide",
+    "phase": "merged",
+    "progress": 1,
+    "tokens_in": 120400,
+    "tokens_out": 31000,
+    "created_at": "2027-01-15T01:20:00.000Z",
+    "updated_at": "2027-01-15T04:00:00.000Z",
+    "guild_id": "g-skein"
+   },
+   {
+    "id": "SW-210",
+    "title": "Remove Google Fonts and link auto-embeds",
+    "project": "M6 GUI",
+    "status": "done",
+    "worker_id": "a-coder-2",
+    "requested_by": "a-aide",
+    "phase": "merged",
+    "progress": 1,
+    "tokens_in": 18900,
+    "tokens_out": 3200,
+    "created_at": "2027-01-15T01:40:00.000Z",
+    "updated_at": "2027-01-15T03:40:00.000Z",
+    "guild_id": "g-skein"
+   },
+   {
+    "id": "SW-211",
+    "title": "Gateway: reject ?token= auth, cookie session only",
+    "project": "M6 GUI",
+    "status": "review",
+    "worker_id": "a-checker",
+    "requested_by": "a-aide",
+    "phase": "review",
+    "progress": 0.9,
+    "tokens_in": 15600,
+    "tokens_out": 2100,
+    "created_at": "2027-01-15T05:00:00.000Z",
+    "updated_at": "2027-01-15T07:54:00.000Z",
+    "note": "Re-review after one finding",
+    "guild_id": "g-skein"
+   },
+   {
+    "id": "SW-214",
+    "title": "Go shim: READY payload with users.account_type",
+    "project": "M6 GUI",
+    "status": "active",
+    "worker_id": "a-coder-1",
+    "requested_by": "a-coordinator",
+    "phase": "implement",
+    "progress": 0.6,
+    "tokens_in": 48200,
+    "tokens_out": 9800,
+    "created_at": "2027-01-15T06:25:00.000Z",
+    "updated_at": "2027-01-15T07:58:00.000Z",
+    "guild_id": "g-skein"
+   },
+   {
+    "id": "SW-215",
+    "title": "Contract tests: mock server \u2194 Go shim for /api/channels/*",
+    "project": "M6 GUI",
+    "status": "active",
+    "worker_id": "a-coder-3",
+    "requested_by": "a-coordinator",
+    "phase": "tests",
+    "progress": 0.35,
+    "tokens_in": 22100,
+    "tokens_out": 4400,
+    "created_at": "2027-01-15T06:50:00.000Z",
+    "updated_at": "2027-01-15T07:56:00.000Z",
+    "guild_id": "g-skein"
+   },
+   {
+    "id": "SW-216",
+    "title": "Roles: template apply endpoint (family / corporate / religious)",
+    "project": "M6 GUI",
+    "status": "queued",
+    "worker_id": null,
+    "requested_by": "u-owner",
+    "phase": "waiting for a free coder",
+    "progress": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "created_at": "2027-01-15T07:20:00.000Z",
+    "updated_at": "2027-01-15T07:20:00.000Z",
+    "guild_id": "g-skein"
+   },
+   {
+    "id": "SW-217",
+    "title": "Strict CSP + security headers from the Go server",
+    "project": "M6 GUI",
+    "status": "queued",
+    "worker_id": "a-coder-2",
+    "requested_by": "a-aide",
+    "phase": "next up",
+    "progress": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "created_at": "2027-01-15T07:25:00.000Z",
+    "updated_at": "2027-01-15T07:25:00.000Z",
+    "guild_id": "g-skein"
+   }
+  ]
+ }
+}

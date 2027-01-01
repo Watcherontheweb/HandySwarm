@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=HandySwarm
+Comment=HandySwarm desktop app
+Exec=skeinworks-desktop
+Icon=handyswarm
+Terminal=false
+Categories=Network;Utility;
+StartupWMClass=skeinworks-desktop

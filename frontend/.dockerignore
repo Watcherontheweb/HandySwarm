@@ -1,0 +1,3 @@
+# Files the frontend image build does not need.
+node_modules
+dist

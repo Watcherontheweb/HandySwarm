@@ -1,0 +1,16 @@
+# Wails v3 build config for the HandySwarm desktop app.
+# Build from desktop/ with the pinned CLI:  go run github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0 build
+# (or use build.sh, which needs no CLI). See README.md.
+version: '3'
+
+info:
+  companyName: "HandySwarm"
+  productName: "HandySwarm"
+  productIdentifier: "org.skeinworks.desktop"
+  description: "HandySwarm desktop app"
+  copyright: "Copyright HandySwarm contributors. Apache-2.0."
+  version: "0.1.0-alpha"
+  comments: "Standalone desktop shell for the HandySwarm web UI"
+
+fileAssociations: []
+protocols: []

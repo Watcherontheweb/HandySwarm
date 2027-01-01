@@ -1,0 +1,35 @@
+# skein-runner.service - the tool runner sandbox.
+# Exempt from RestrictNamespaces: the sandbox needs user namespaces. Exempt from
+# MemoryDenyWriteExecute: the sandbox maps writable executable pages. It gets no
+# network families beyond AF_UNIX and no devices.
+[Unit]
+Description=Skein tool runner sandbox
+After=skein-node.service
+Wants=skein-node.service
+
+[Service]
+Type=simple
+User=skein-runner
+Group=skein-runner
+ExecStart=/usr/bin/skein-runner
+WorkingDirectory=%S/skein/runner
+StateDirectory=skein/runner
+ReadWritePaths=%S/skein/runner
+
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+RestrictAddressFamilies=AF_UNIX
+DevicePolicy=closed
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

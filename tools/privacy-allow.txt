@@ -1,0 +1,24 @@
+# Privacy audit allowlist (G7-01): one "path:rule" per line, # starts a comment.
+# Empty until a reviewed exemption is recorded.
+
+# Reviewed 2026-12-20: the Spanish word for "mode" (M-o-d-o, as in "light
+# mode") collides with a staff-name rule entry. Translations are correct
+# as-is; exempt the whole-file staff-name rule for these two files only.
+frontend/src/lib/locales.ts:staff-name
+frontend/src/lib/i18n.test.ts:staff-name
+
+# Reviewed 2026-12-25: SandboxHome is the synthetic inside-sandbox mount
+# point for bubblewrap agents, not any host user's home directory.
+backend/internal/node/dock/sandbox_mode.go:home-path
+
+# Reviewed for the in-app feedback feature: these files name the public
+# project repository, which is the destination for user reports and the
+# link for people who want to contribute code.
+desktop/internal/lifecycle/signing_proxy.go:owner-name
+frontend/src/lib/support.ts:owner-name
+tools/bug-relay/README.md:owner-name
+tools/bug-relay/main.go:owner-name
+tools/bug-relay/main_test.go:owner-name
+
+# Spanish "M-o-d-o" ("mode") in Swarm chat translations collides with the same staff-name rule as locales.ts.
+frontend/src/lib/localeNavChat.ts:staff-name

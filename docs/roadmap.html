@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HandySwarm Roadmap</title>
+  <link rel="icon" href="handyswarm-icon.svg">
+  <style>
+    body { margin: 0; font-family: Georgia, serif; background: #111; color: #f5f0e1; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-bottom: 2rem; }
+    .logo { width: 96px; height: 96px; border-radius: 16px; }
+    h1 { font-weight: normal; margin: 1rem 0 0.25rem; }
+    h2 { font-weight: normal; margin-top: 2rem; border-bottom: 1px solid #444; padding-bottom: 0.3rem; }
+    p, li { line-height: 1.5; }
+    a { color: #f0d48a; }
+    a[aria-current="page"] { text-decoration: none; font-weight: bold; }
+    ul { padding-left: 1.2rem; }
+    li { margin: 0.6rem 0; }
+    .notice { border: 1px solid #b89f61; border-radius: 8px; padding: 0.75rem 1rem; color: #f0d48a; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Main">
+      <a href="index.html">Download</a>
+      <a href="roadmap.html" aria-current="page">Roadmap</a>
+    </nav>
+    <img class="logo" src="handyswarm-icon.svg" alt="HandySwarm bee logo">
+    <h1>HandySwarm Roadmap</h1>
+    <p class="notice">Loose plan, subject to change, no dates.</p>
+    <p>Here's a general look at what HandySwarm can do today and some of the things we'd like to add next. Your feedback will help shape what comes after.</p>
+    <section id="now">
+      <h2>In v0.1 alpha (now)</h2>
+      <ul>
+        <li><strong>Local swarm</strong>: Run AI on your own computers and let them work together.</li>
+        <li><strong>Job splitting</strong>: Share larger jobs among your computers and bring the results back together.</li>
+        <li><strong>Prompt intake</strong>: HandySwarm can ask a few questions to clarify what you want before starting a bigger request.</li>
+        <li><strong>Built-in image generation</strong>: Ask your AI to create pictures.</li>
+        <li><strong>Web Bots</strong>: Send tasks to assistant bots that work on other websites.</li>
+        <li><strong>Refusal routing</strong>: Choose how HandySwarm handles requests that a model declines to answer.</li>
+        <li><strong>Permissions</strong>: See and manage what people and bots are allowed to do.</li>
+        <li><strong>Guided tour</strong>: Take a walk through the app, find models already running on your computer, or set up a new model and model server.</li>
+        <li><strong>Ask your AI to change settings</strong>: Let your AI adjust HandySwarm settings for you, and undo a change if you change your mind.</li>
+        <li><strong>Fast chat</strong>: Keeps chatting with you while big jobs run in the background. Known limits: background jobs are text-only, and a code-only result shows raw code in its summary.</li>
+        <li><strong>Bring your AI setup</strong>: a one-time first-run question, then scan and clone your existing AI apps, models, characters, agents and tools into HandySwarm, with undo. Known limits: LibreChat chat history isn't imported yet, and Msty is only detected.</li>
+      </ul>
+    </section>
+    <section id="next">
+      <h2>Next (v0.2)</h2>
+      <ul>
+        <li><strong>New characters and animation polish</strong>: Redraw the characters and polish their animations.</li>
+        <li><strong>Import your bots</strong>: Bring in your existing bots from Grok Bot, Hermes and ChatGPT desktop.</li>
+        <li><strong>SLOPCANNON</strong></li>
+        <li><strong>Debug &amp; Integration mode</strong>: Switch to models that are better at finding problems and connecting things together, even if those models are slower.</li>
+        <li><strong>Full Workflow designer</strong>: Set up workflows and styles for different kinds of tasks, as well as for one-off tasks.</li>
+        <li><strong>Build Your Own Agent</strong>: Create and customize an AI agent to suit what you need.</li>
+        <li><strong>Longer-lasting trust and permissions</strong>: Allow trusted bots and actions to keep your approval for longer, so you don't have to approve them as often.</li>
+        <li><strong>Polish and bug fixes</strong>: Improve HandySwarm and fix problems based on feedback from the alpha.</li>
+      </ul>
+    </section>
+    <section id="later">
+      <h2>Later (v2 and beyond)</h2>
+      <ul>
+        <li><strong>App Store (V2)</strong>: Bring the App Store back as an item in the left-hand navigation.</li>
+        <li><strong>Compute Marketplace</strong>: An open market where people can rent out their spare computing power or rent computing power from others. No pricing has been decided.</li>
+        <li><strong>Video and animation</strong>: Connect HandySwarm to tools that generate videos and animations.</li>
+        <li><strong>First-party apps we're exploring</strong><ul><li>Video Generation Suite</li><li>CAD &amp; CNC suite</li><li>AI tabletop game master</li><li>Game design studio</li></ul></li>
+      </ul>
+    </section>
+    <p>Thanks for trying HandySwarm!</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "lib": ["ES2023", "DOM"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "skipLibCheck": true,
+    "noEmit": false,
+    "outDir": ".bundle-seed",
+    "rootDir": ".",
+    "declaration": false,
+    "types": ["node"]
+  },
+  "include": ["tools/export-seed.ts", "src"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/testRaw.ts"]
+}

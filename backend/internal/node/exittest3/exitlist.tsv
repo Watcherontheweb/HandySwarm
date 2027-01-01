@@ -1,0 +1,21 @@
+# Gate 3 exit list (plan 4.10, section 12 named tests, section 13 tracked tests).
+# One row per exit item: the item text verbatim from the plan, the tests that
+# cover it (semicolon separated) and the owning slice. Lines starting with '#'
+# and blank lines are ignored by the sweep.
+import of table set B, drop of the users mirror, and sessions rebuilt without foreign keys into it	TestG3Exit_SetBMove	G3-59
+4.10 exit: the GUI cutover is landed: the node serves the new GUI, the old entry point is gone and the wire contract is unchanged.	TestG3Exit_GUICutover	G3-59
+4.10 exit: process wiring is landed: one process starts the fold, the log, the projection and the HTTP server, and shuts them down in order.	TestG3Exit_ProcessWiring	G3-59
+4.10 exit: join is landed: a new node joins through an onboarding offer and reaches the same state hash and projection hash as the household.	TestG3Exit_Join	G3-59
+4.10 exit: the exit sweep is landed: every Gate 3 exit item has a landed, unskipped, failing-first test.	TestG3Exit_ExitSweep;TestG3Exit_ListComplete	G3-59
+4.10 exit: the docs are landed: the Gate 3 docs name every exit item and the test that covers it.	TestG3Exit_Docs	G3-59
+Never write a seed, words, a token, a code, a content key, an epoch key or plaintext message body to a file, a log or an error string	TestG3Exit_NoSecrets	G3-59
+no real names, no home or workspace absolute paths, no IP addresses outside 192.0.2.0/24, no real hostnames, usernames or locations	TestG3Exit_Privacy	G3-59
+puppet chain: no actor holding k naive approvals manufactures more than k independent persons, where dependence is the undirected connected component of unreleased creation links, so siblings created by one actor are never independent of each other or of it unless the sheet-retiring entry released the link	TestG3Exit_PuppetChain	G3-30
+revoked-session history: no entry from a revoked session is accepted after a node applied the revocation, and earlier messages stay	TestG3Exit_RevokedSessionHistory	G3-44
+sole-again: a one-credential holder can always leave a group of two and no state has neither sheet nor peer	TestG3Exit_SoleAgain	G3-33
+withheld heads: no single member can freeze another node	TestG3Exit_WithheldHeads	G3-11
+clock confirmation: no omission or single skewed peer lets an expired grant live or an unexpired one die	TestG3Exit_ClockConfirmation;TestG3Exit_ExpiredGrantFloor;TestG3Exit_ExpiredGrantFloorThreeNode	G3-07
+guardian wraps: only the admitting guardian node writes slots, and any recipient detects a slot that does not match the published commitment	TestG3Exit_GuardianWraps	G3-51
+admissions and revocations proceed with one of three nodes asleep; two partitions fed different duplicates converge on the same answer; an equivocating checkpoint node is excluded only from its fault onward and a late fault does not un-anchor older pairs except by recorded annotation	TestG3Exit_OneOfThreeAsleep;TestG3Exit_PartitionsConverge;TestG3Exit_LateFaultAnnotation	G3-11
+three co-owners with concurrent recoveries lock and clear by joint resolve; restored solo node waits for a witness or shows the banner	TestG3Exit_ThreeCoownersConcurrentRecovery;TestG3Exit_RestoredSoloWaitsForWitness	G3-37
+a false total-loss reset is voided as a whole when an old member syncs	TestG3Exit_FalseTotalLossVoided	G3-33

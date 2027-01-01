@@ -1,0 +1,25 @@
+{
+  "name": "skeinworks-gui-spike",
+  "private": true,
+  "version": "0.0.1",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "scripts": {
+    "dev": "node build-ui.mjs",
+    "build": "node build-ui.mjs",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit --strict",
+    "lint": "tsc -p tsconfig.app.json --noEmit --strict",
+    "preview": "node build-ui.mjs",
+    "test": "node test-runner/compile-and-run.mjs",
+    "shots": "go run -C ../tools/e2e-rod . -mode shots -url http://127.0.0.1:4173/ -out ../screenshots/overview.png",
+    "export-seed": "node tools/export-seed-run.mjs",
+    "shots:go": "go run -C ../tools/e2e-rod . -mode shots -url http://127.0.0.1:8787/ -out ../screenshots/go/overview.png",
+    "build:go": "VITE_SKEIN_BACKEND=go node build-ui.mjs",
+    "build:devnode": "VITE_SKEIN_BACKEND=go VITE_SKEIN_DEVNODE=1 node build-ui.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "typescript": "~6.0.2"
+  }
+}
